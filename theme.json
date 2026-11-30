@@ -1,7 +1,7 @@
 {
   "name": "Microblog Stream",
   "slug": "microblog-stream",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "author": "Bonumark",
   "description": "A dark, compact, orange-accented personal microblog theme with declarative Profile, Stream Card, and Home layouts, the classic status/count header, and Following and Conversation presentation for Bonumark Stream v0.8.1.",
   "screenshot": "assets/images/screenshot.png",

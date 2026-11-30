@@ -1,5 +1,5 @@
 /*
-Microblog Stream Theme v2.1.4 for Bonumark Stream
+Microblog Stream Theme v2.1.5 for Bonumark Stream
 Code-free presentation package.
 
 This stylesheet targets Bonumark Stream core-owned markup. The theme does not
@@ -5747,5 +5747,67 @@ body.public-theme-microblog-stream .comment-federated-content > :last-child {
     min-width: 0;
     width: 100%;
     justify-content: center;
+  }
+}
+
+/*
+ * v2.1.5, Account Page Buttons
+ *
+ * Core renders the Account page form actions (Save account details, Change
+ * Password, Sign out all other devices, Sign In, Create Account, Reset
+ * Password, Send Reset Link, and Resend Verification Email) as plain submit
+ * buttons directly inside .account-form. Give them the theme's primary pill,
+ * the same treatment as the composer Post button: #111827 text on the #f97316
+ * accent (6.3:1). Profile editor buttons are not direct children of the form
+ * and keep their existing styles.
+ */
+body.public-theme-microblog-stream .account-form > button[type="submit"] {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #111827;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 1), 0 0 14px rgba(249, 115, 22, 0.6);
+}
+
+/* A form that holds only a button (Sign out all other devices) follows a
+   paragraph outside the form; keep the same breathing room as the others. */
+body.public-theme-microblog-stream .account-form > input[type="hidden"] + button[type="submit"] {
+  margin-top: 0.5rem;
+}
+
+body.public-theme-microblog-stream .account-form > button[type="submit"]:hover {
+  filter: brightness(1.05);
+}
+
+body.public-theme-microblog-stream .account-form > button[type="submit"]:focus-visible {
+  outline: 2px solid rgba(249, 115, 22, 0.9);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 1), 0 0 0 4px rgba(249, 115, 22, 0.9);
+}
+
+body.public-theme-microblog-stream .account-form > button[type="submit"]:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  body.public-theme-microblog-stream .account-form > button[type="submit"] {
+    justify-self: stretch;
+    width: 100%;
   }
 }

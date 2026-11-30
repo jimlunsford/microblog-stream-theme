@@ -1,8 +1,8 @@
 # Microblog Stream Theme
 
-Version: 2.1.4  
+Version: 2.1.5  
 Compatibility targets: Bonumark Stream 0.7.2 and 0.8.1  
-Validation status: source/package checks passed; native Theme Health and visual acceptance pending.
+Validation status: v2.1.5 is an unreleased build for review; acceptance is recorded with the release decision.
 
 Microblog Stream is a personal Bonumark Stream presentation theme. It preserves the compact orange-accent microblog identity while using Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
@@ -50,9 +50,13 @@ Edit `layouts/*.json` to change the composition of the declared Profile, Stream 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
 
 
-## Unreleased: PNG screenshot
+## v2.1.5: Account Buttons and PNG Screenshot
 
-Bonumark Stream core no longer accepts SVG files in theme packages. The screenshot is now `assets/images/screenshot.png`, a faithful raster of the previous SVG. No CSS, layout, setting, or capability changed, and the theme version is unchanged until a release is approved. An installed v2.1.4 with the SVG screenshot keeps working on newer core; Theme Health lists the SVG as a warning until this package replaces it.
+Unreleased. Built for review; not a published release.
+
+- Styles the Account page form buttons (Save account details, Change Password, Sign out all other devices, Sign In, Create Account, Reset Password, Send Reset Link, and Resend Verification Email) with the theme's primary pill, the same treatment as the composer Post button, instead of the browser default. Text is `#111827` on the `#f97316` accent, and keyboard focus shows the theme's orange ring. At 760 pixels wide and narrower the buttons span the form. The Logout pill and the Profile editor buttons keep their existing styles.
+- Replaces the SVG screenshot with `assets/images/screenshot.png`, a faithful raster of the previous SVG, because Bonumark Stream core no longer accepts SVG files in theme packages. An installed v2.1.4 with the SVG screenshot keeps working on newer core; Theme Health lists the SVG as a warning until this package replaces it.
+- No layout, setting, slug, or capability changed. CSS and metadata only; the theme still contains no code.
 
 ## v2.1.4: ActivityPub Presentation Compatibility
 
