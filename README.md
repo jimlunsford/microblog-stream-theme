@@ -1,8 +1,8 @@
 # Microblog Stream Theme
 
-Version: 2.1.5  
+Version: 2.1.6  
 Compatibility targets: Bonumark Stream 0.7.2 and 0.8.1  
-Validation status: v2.1.5 is an unreleased build for review; acceptance is recorded with the release decision.
+Validation status: v2.1.6 is an unreleased build for review; acceptance is recorded with the release decision.
 
 Microblog Stream is a personal Bonumark Stream presentation theme. It preserves the compact orange-accent microblog identity while using Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
@@ -49,6 +49,14 @@ Edit `layouts/*.json` to change the composition of the declared Profile, Stream 
 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
 
+
+## v2.1.6: Post Comment Button and Remember This Device
+
+Unreleased. Built for review; not a published release. Supersedes the v2.1.5 build, which was delivered for review and not released.
+
+- The Post Comment button uses the theme's primary pill, the same treatment as the composer Post button and the Account buttons: `#111827` text on the `#f97316` accent (6.3:1). It replaces cream text on an orange gradient, which measured 2.1:1 to 2.6:1. The button is 44 pixels tall at every width, keyboard focus shows the theme's orange outline and ring, and it dims while a comment is being posted.
+- On the sign-in form, the Remember this device checkbox sits beside its label at checkbox size, instead of filling its own line above the label.
+- No layout, setting, slug, or capability changed. CSS and metadata only; the theme still contains no code.
 
 ## v2.1.5: Account Buttons and PNG Screenshot
 

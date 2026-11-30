@@ -1,5 +1,5 @@
 /*
-Microblog Stream Theme v2.1.5 for Bonumark Stream
+Microblog Stream Theme v2.1.6 for Bonumark Stream
 Code-free presentation package.
 
 This stylesheet targets Bonumark Stream core-owned markup. The theme does not
@@ -4542,32 +4542,41 @@ body.public-theme-microblog-stream .comment-form textarea:focus {
   outline: none;
 }
 
+/* Post Comment uses the theme's primary pill, the same treatment as the
+   composer Post button and the Account buttons: #111827 text on the #f97316
+   accent (6.3:1). */
 body.public-theme-microblog-stream .comment-form-actions button {
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0.58rem 1rem;
-  border: 1px solid rgba(249, 115, 22, 0.68);
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fb923c, #f97316);
-  color: #fff7ed;
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #111827;
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.1;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(249, 115, 22, 0.16);
-  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 1), 0 0 14px rgba(249, 115, 22, 0.6);
 }
 
-body.public-theme-microblog-stream .comment-form-actions button:hover,
+body.public-theme-microblog-stream .comment-form-actions button:hover {
+  filter: brightness(1.05);
+}
+
 body.public-theme-microblog-stream .comment-form-actions button:focus-visible {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.22);
-  outline: none;
+  outline: 2px solid rgba(249, 115, 22, 0.9);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 1), 0 0 0 4px rgba(249, 115, 22, 0.9);
+}
+
+body.public-theme-microblog-stream .comment-form-actions button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
 }
 
 /* Responsive declarative composition. */
@@ -5387,7 +5396,7 @@ body.public-theme-microblog-stream .ledger-single-shell .stream-card-meta {
   }
 
   body.public-theme-microblog-stream .comment-form-actions button {
-    min-height: 40px;
+    min-height: 44px;
   }
 }
 
@@ -5810,4 +5819,34 @@ body.public-theme-microblog-stream .account-form > button[type="submit"]:disable
     justify-self: stretch;
     width: 100%;
   }
+}
+
+/*
+ * v2.1.6, Remember This Device
+ *
+ * Core renders the sign-in option as <label class="checkbox-line"> holding the
+ * checkbox and its text, inside .account-form, where labels stack as a grid
+ * and inputs fill the row. Keep the checkbox at checkbox size beside its text,
+ * like the Profile editor toggles.
+ */
+body.public-theme-microblog-stream .account-form label.checkbox-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+body.public-theme-microblog-stream .account-form label.checkbox-line input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0.25rem;
+  background: none;
+  accent-color: #f97316;
+  cursor: pointer;
 }
