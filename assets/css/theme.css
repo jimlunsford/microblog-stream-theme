@@ -821,7 +821,6 @@ body.bonumark-public .stream-pinned-feed {
 }
 
 body.bonumark-public .stream-card-pinned {
-  border-color: rgba(249, 115, 22, 0.48);
   box-shadow: var(--shadow-soft), 0 0 0 1px rgba(249, 115, 22, 0.08);
 }
 
@@ -4265,6 +4264,11 @@ body.public-theme-microblog-stream .stream-card {
   box-shadow:
     0 18px 44px rgba(0, 0, 0, 0.42),
     0 0 0 1px rgba(249, 115, 22, 0.018);
+}
+
+/* After the card's own border, so a pinned card draws its accent line. */
+body.public-theme-microblog-stream .stream-card.stream-card-pinned {
+  border-color: rgba(249, 115, 22, 0.48);
 }
 
 body.public-theme-microblog-stream .stream-card::before {
