@@ -1,6 +1,6 @@
 # Theme Data Boundary
 
-Microblog Stream v2.1.4 is a code-free Bonumark Stream theme targeting v0.7.2 and v0.8.1 using Declarative Layout Schema 1 on selected public surfaces.
+Microblog Stream v2.2.0 is a code-free Bonumark Stream theme targeting v0.8.7 and v0.8.8, with a minimum core version of v0.7.2, using Declarative Layout Schema 1 on selected public surfaces.
 
 Core prepares application data, validates theme composition, and renders all public component markup. The theme declares safe composition through JSON, styles the core-owned markup through CSS, and reads settings declared in `theme.json`.
 
@@ -29,7 +29,7 @@ Not allowed:
 
 Adds presentation for the core Following and Conversation template, including remote identities, disclosure controls, media, interaction states, deleted content, and errors. Adds containment for the core federated-comment wrapper. The remote reply form keeps the core Stream composer contract. Themes do not declare a new Following layout surface or an invented ActivityPub support flag.
 
-All existing layout JSON, settings, and capability declarations are preserved. The minimum core marker is narrowed to v0.7.2; v0.8.1 is the federation presentation target. Source/static validation is complete, with native Theme Health and browser acceptance still pending as described in README.md.
+All existing layout JSON, settings, and capability declarations are preserved. The minimum core marker is narrowed to v0.7.2; v0.8.1 is the federation presentation target. Source and static validation was completed for v2.1.4; see README.md.
 
 No PHP, JavaScript, HTML templates, routes, forms, account data, or federation logic are included in the theme.
 
