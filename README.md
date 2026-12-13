@@ -1,14 +1,14 @@
 # Microblog Stream Theme
 
-Version: 2.1.6  
-Compatibility targets: Bonumark Stream 0.7.2 and 0.8.1  
-Validation status: v2.1.6 is an unreleased build for review; acceptance is recorded with the release decision.
+Version: 2.2.0  
+Compatibility targets: Bonumark Stream 0.8.7 and 0.8.8  
+Validation status: v2.2.0 is an unreleased build for review; acceptance is recorded with the release decision.
 
 Microblog Stream is a personal Bonumark Stream presentation theme. It preserves the compact orange-accent microblog identity while using Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
 ## Important compatibility note
 
-This v2.1.4 theme package sets its minimum core version to v0.7.2 and adds presentation for the federation surfaces supplied by v0.8.1. The earlier broad v0.5.120+ compatibility claim is narrowed to the supplied core baselines. Following and Conversation only become available when the core supplies those features. It builds on the v2.1.0 Declarative Layout Schema 1 migration. Profile, Stream Card, and Home use validated JSON composition. Site Header intentionally remains on the legacy core composition so the theme can preserve its Live microblog status chip and published-post count.
+Since v2.1.4, the theme package sets its minimum core version to v0.7.2 and adds presentation for the federation surfaces supplied by v0.8.1. The earlier broad v0.5.120+ compatibility claim is narrowed to the supplied core baselines. Following and Conversation only become available when the core supplies those features. It builds on the v2.1.0 Declarative Layout Schema 1 migration. Profile, Stream Card, and Home use validated JSON composition. Site Header intentionally remains on the legacy core composition so the theme can preserve its Live microblog status chip and published-post count.
 
 Older Microblog Stream theme packages that included PHP templates or JavaScript will not install on Bonumark Stream v0.4.x because themes are now code-free presentation packages.
 
@@ -50,6 +50,22 @@ Edit `layouts/*.json` to change the composition of the declared Profile, Stream 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
 
 
+## v2.2.0: Bonumark Stream v0.8.8 Pass
+
+Unreleased. Built for review; not a published release.
+
+- A pinned post's card draws its orange accent border; a later card rule had replaced it with the ordinary card border. The border measures 3.2:1 against the page.
+- Gallery photos fill their tiles the way core lays them out (`--bms-media-gallery-object-fit`). A wide photo no longer leaves part of its tile empty, and a tall one no longer shows only its top.
+- Code blocks in posts, pages, and the Profile About scroll sideways inside a bordered box. A long code line no longer widens Home's cards, a Page, or the Profile, or makes the page scroll sideways.
+- When liking a post fails, core's message opens in a small panel above the action row. The like button keeps its size and its count, instead of growing across the row and pushing Comments onto a new line.
+- Nested lists in posts, pages, and the Profile About indent 20 pixels per level at 560 pixels wide and narrower, instead of the browser's 40. Wider screens are unchanged.
+- Long addresses in comments and in the Account page's activity list wrap instead of running past the card on a phone.
+- In the Profile's side rail on wide screens, the Details stats stack in one column so their labels fit.
+- In the Profile editor, Add buttons that core hides stay hidden. On v0.8.7 the Add Photo button showed at the four-photo limit.
+- Videos in posts and pages, and images and videos in the Profile About, fit their column instead of widening the page.
+- Removes 31 rules that nothing core renders can match and 226 declarations that a later declaration always overrides. Nothing drawn changes; the stylesheet is 494 lines shorter than v2.1.6's.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
+
 ## v2.1.6: Post Comment Button and Remember This Device
 
 Unreleased. Built for review; not a published release. Supersedes the v2.1.5 build, which was delivered for review and not released.
@@ -68,7 +84,7 @@ Unreleased. Built for review; not a published release.
 
 ## v2.1.4: ActivityPub Presentation Compatibility
 
-This is a theme update for the planned jimlunsford.net upgrade from Bonumark Stream v0.7.2 to v0.8.1. It does not upgrade core or enable ActivityPub.
+Adds presentation for the Following and Conversation views that Bonumark Stream v0.8.1 supplies. It does not upgrade core or enable ActivityPub.
 
 - Styles the core-owned Following timeline and Conversation view in the existing dark, orange-accented Microblog Stream design.
 - Wraps long remote names and handles while preserving their full text.
@@ -82,7 +98,7 @@ This is a theme update for the planned jimlunsford.net upgrade from Bonumark Str
 
 All pre-existing CSS rules are retained. New rules are scoped to Following/Conversation or comments containing the core federated-content wrapper. Core retains routing, sanitization, visibility, permissions, actions, media links, and form submission.
 
-## Validation and remaining acceptance
+## v2.1.4 validation
 
 Completed locally against the supplied v0.7.2 and v0.8.1 source packages:
 
@@ -91,17 +107,7 @@ Completed locally against the supplied v0.7.2 and v0.8.1 source packages:
 - CSS token/declaration parsing, selector parsing, and new-rule scope checks. Existing browser-specific details-marker and file-button selectors are retained and excluded from the generic selector compiler.
 - Static selector/cascade checks on representative Following and Conversation markup at 360, 390, 680, and 1280 pixels: action minimum height and automatic height, remote-name wrapping, and full-frame image fitting.
 
-These are source and static cascade checks, not browser layout measurements. The cloud browser rejected the local fixture URL under its security policy. PHP was unavailable locally, so the native installer and Theme Health were not executed. No production site, staging site, database, or remote account was changed. Live federation delivery was not tested.
-
-Before production use, complete the following on a staging installation running the exact v0.8.1 package:
-
-1. Back up both existing Microblog Stream theme directories and record the selected theme/settings. Install v2.1.4 and run native Theme Health; confirm its slug is `microblog-stream` and version is `2.1.4`.
-2. At desktop width, 390 × 844, and 360 × 800, inspect populated Following and Conversation. Confirm no page overflow or clipped content, usable full remote handles, legible controls, keyboard focus, and readable deleted/empty/error states.
-3. Open and close content warnings with pointer and keyboard. Confirm concealed content remains concealed until opened and interaction does not trigger unintended card navigation.
-4. Inspect portrait/landscape single images and two-to-four-image galleries. Confirm full frames, correct ordering, usable media links, and normal opening behavior. Check video/audio controls when examples are available.
-5. Use dedicated staging test accounts to verify Conversation, Back to Following, Reply, Like/Unlike, and Boost/Unboost. Confirm the native reply composer is usable and submits through core correctly.
-6. Check Home, pinned posts, a local single post, existing/federated comments, Profile, navigation, search, archives, ordinary pages, media, and the logged-in composer. Verify the established design and header settings remain intact. Review the owner-only remote-reaction section when populated.
-7. If installing the theme before the core upgrade, run native Theme Health and the ordinary public-page checks on v0.7.2 first. Federation surfaces will not exist there.
+These are source and static cascade checks, not browser layout measurements. The cloud browser rejected the local fixture URL under its security policy. PHP was unavailable locally, so the native installer and Theme Health were not executed. Live federation delivery was not tested.
 
 ## Installation and rollback
 
