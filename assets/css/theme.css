@@ -4367,9 +4367,10 @@ body.public-theme-microblog-stream .stream-card {
     0 0 0 1px rgba(249, 115, 22, 0.018);
 }
 
-/* After the card's own border, so a pinned card draws its accent line. */
+/* After the card's own border, so a pinned card draws its accent line, at
+   3:1 contrast against the page. */
 body.public-theme-microblog-stream .stream-card.stream-card-pinned {
-  border-color: rgba(249, 115, 22, 0.48);
+  border-color: rgba(249, 115, 22, 0.62);
 }
 
 body.public-theme-microblog-stream .stream-card::before {
