@@ -982,6 +982,45 @@ body.bonumark-public .stream-like-button.has-like-error {
   color: #fecaca;
 }
 
+/* The like button's message, such as "Too many like attempts. Try again in
+   a moment.", shows in a panel above the row, drawn as the post options
+   menu is, while the button keeps showing its count, so every item of the
+   row keeps its place and size. */
+body.bonumark-public .stream-card-actions {
+  position: relative;
+}
+
+/* No hover lift while the message shows, and no easing out of it: any
+   transform would hold the panel to the button instead of the row. */
+body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error {
+  transform: none;
+  transition-property: border-color, background, color;
+}
+
+body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error::after {
+  content: attr(data-like-count);
+}
+
+body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error .stream-like-text {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(100% + 0.45rem);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(55, 65, 81, 0.92);
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.98);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+  color: #fecaca;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+
 
 /* Empty state */
 body.bonumark-public .stream-state-card,
