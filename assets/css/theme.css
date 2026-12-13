@@ -3885,6 +3885,15 @@ body.public-theme-microblog-stream .profile-photo-edit-row[hidden] {
   display: none !important;
 }
 
+/* The Profile editor hides an Add button at its list's limit, where the
+   limit message shows instead; the buttons' display below must not show
+   it again. */
+body.public-theme-microblog-stream .account-form .profile-add-link[hidden],
+body.public-theme-microblog-stream .account-form .profile-featured-add[hidden],
+body.public-theme-microblog-stream .account-form .profile-photo-add[hidden] {
+  display: none;
+}
+
 body.public-theme-microblog-stream .profile-photo-editor-preview {
   min-width: 0;
 }
