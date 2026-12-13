@@ -1951,12 +1951,15 @@ body.bonumark-public .profile-about-content video {
 }
 
 /* A code block keeps its lines as written and scrolls inside its own box,
-   so a long line never widens its card or the page. */
+   so a long line never widens its card or the page. Inline-size
+   containment keeps its line length out of the width of every column
+   around it. */
 body.bonumark-public .stream-card-content pre,
 body.bonumark-public .site-page-content pre,
 body.bonumark-public .profile-about-content pre {
   max-width: 100%;
   overflow-x: auto;
+  contain: inline-size;
   padding: 0.8rem 0.95rem;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: var(--radius-md);
