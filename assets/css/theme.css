@@ -1692,6 +1692,13 @@ body.bonumark-public .account-activity-item p {
   margin: 0.35rem 0 0;
 }
 
+/* A long address in a comment, or in a comment's excerpt on the Account
+   page, wraps inside its box instead of running past it. */
+body.bonumark-public .comment-body p,
+body.bonumark-public .account-activity-item p {
+  overflow-wrap: anywhere;
+}
+
 body.bonumark-public .account-empty {
   margin-top: 0.75rem;
 }
