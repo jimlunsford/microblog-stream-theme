@@ -4514,6 +4514,14 @@ body.public-theme-microblog-stream [data-bms-layout-group="microblog-profile-rai
   line-height: 1.62;
 }
 
+/* While the rail sits beside About it is too narrow for the Details stats
+   side by side, so they stack and each label fits its box. */
+@media (min-width: 761px) {
+  body.public-theme-microblog-stream [data-bms-layout-group="microblog-profile-rail"] .profile-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 body.public-theme-microblog-stream .profile-section-card {
   border-color: rgba(148, 163, 184, 0.16);
   background:
