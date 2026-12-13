@@ -2137,6 +2137,20 @@ body.bonumark-public .site-page-content img {
   border-radius: 18px;
 }
 
+/* A code block keeps its lines as written and scrolls inside its own box,
+   so a long line never widens its card or the page. */
+body.bonumark-public .stream-card-content pre,
+body.bonumark-public .site-page-content pre,
+body.bonumark-public .profile-about-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(2, 6, 23, 0.5);
+  scrollbar-color: rgba(148, 163, 184, 0.6) transparent;
+}
+
 body.bonumark-public .profile-links-editor {
   border: 1px solid rgba(148, 163, 184, 0.24);
   border-radius: 1.1rem;
@@ -4234,6 +4248,8 @@ body.public-theme-microblog-stream [data-bms-layout-group="microblog-home-publis
 
 body.public-theme-microblog-stream [data-bms-layout-group="microblog-home-timeline"] {
   display: grid;
+  /* One column as wide as Home, however wide a post's content would be. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.15rem;
 }
 
