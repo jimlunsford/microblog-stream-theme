@@ -2175,12 +2175,22 @@ body.bonumark-public .site-page-content figure {
 }
 
 body.bonumark-public .stream-card-content img,
-body.bonumark-public .site-page-content img {
+body.bonumark-public .site-page-content img,
+body.bonumark-public .profile-about-content img {
   display: block;
   width: auto;
   max-width: 100%;
   height: auto;
   border-radius: 18px;
+}
+
+/* A video in a post, a Page or a Profile's About fits its column and keeps
+   its proportions. */
+body.bonumark-public .stream-card-content video,
+body.bonumark-public .site-page-content video,
+body.bonumark-public .profile-about-content video {
+  max-width: 100%;
+  height: auto;
 }
 
 /* A code block keeps its lines as written and scrolls inside its own box,
