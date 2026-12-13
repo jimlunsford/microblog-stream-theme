@@ -58,12 +58,12 @@ Unreleased. Built for review; not a published release.
 - Gallery photos fill their tiles the way core lays them out (`--bms-media-gallery-object-fit`). A wide photo no longer leaves part of its tile empty, and a tall one no longer shows only its top.
 - Code blocks in posts, pages, and the Profile About scroll sideways inside a bordered box. A long code line no longer widens Home's cards, a Page, or the Profile, or makes the page scroll sideways.
 - When liking a post fails, core's message opens in a small panel above the action row. The like button keeps its size and its count, instead of growing across the row and pushing Comments onto a new line.
-- Nested lists in posts, pages, and the Profile About indent 20 pixels per level at 560 pixels wide and narrower, instead of the browser's 40. Wider screens are unchanged.
+- Nested lists in posts, pages, and the Profile About indent 20 pixels per level at 520 pixels wide and narrower, instead of the browser's 40. Wider screens are unchanged.
 - Long addresses in comments and in the Account page's activity list wrap instead of running past the card on a phone.
 - In the Profile's side rail on wide screens, the Details stats stack in one column so their labels fit.
 - In the Profile editor, Add buttons that core hides stay hidden. On v0.8.7 the Add Photo button showed at the four-photo limit.
 - Videos in posts and pages, and images and videos in the Profile About, fit their column instead of widening the page.
-- Removes 31 rules that nothing core renders can match and 226 declarations that a later declaration always overrides. Nothing drawn changes; the stylesheet is 494 lines shorter than v2.1.6's.
+- Removes 31 rules that nothing core renders can match and 226 declarations that a later declaration always overrides. Nothing drawn changes; the stylesheet is 493 lines shorter than v2.1.6's.
 - No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
 
 ## v2.1.6: Post Comment Button and Remember This Device

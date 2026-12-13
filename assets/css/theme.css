@@ -1968,8 +1968,9 @@ body.bonumark-public .profile-about-content pre {
 }
 
 /* On a phone each list level indents by 1.25rem instead of the browser's
-   40 px, so a third level still leaves room for its text. */
-@media (max-width: 560px) {
+   40 px, so a third level still leaves room for its text. Midnight Ledger
+   does the same at 520 px. */
+@media (max-width: 520px) {
   body.bonumark-public .stream-card-content ul,
   body.bonumark-public .stream-card-content ol,
   body.bonumark-public .site-page-content ul,
