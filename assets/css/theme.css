@@ -739,6 +739,13 @@ body.bonumark-public .stream-card-media video {
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
 }
 
+/* A gallery photo fills its tile, as core's gallery sets, instead of the
+   height a single photo takes. */
+body.bonumark-public .stream-media-gallery .stream-media-gallery-image {
+  height: 100%;
+  object-fit: var(--bms-media-gallery-object-fit);
+}
+
 body.bonumark-public .stream-card-media audio {
   width: 100%;
 }
