@@ -937,6 +937,16 @@ body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error::
   content: attr(data-like-count);
 }
 
+/* Cores before 0.8.2 word the count ("3 likes") and mark their hidden label
+   screen-reader-text: keep the word while the message shows. */
+body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error:has(> .stream-like-sr-text.screen-reader-text)::after {
+  content: attr(data-like-count) " likes";
+}
+
+body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error[data-like-count="1"]:has(> .stream-like-sr-text.screen-reader-text)::after {
+  content: attr(data-like-count) " like";
+}
+
 body.bonumark-public .stream-card-actions > .stream-like-button.has-like-error .stream-like-text {
   position: absolute;
   z-index: 2;
