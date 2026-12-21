@@ -295,6 +295,6 @@ Kept the stronger avatar treatment while reducing the orange card wash, border i
 
 ## License
 
-Copyright (C) 2026 Jim Lunsford.
+Copyright (C) 2026 Jim Lunsford. A [Phoenix 2:33 LLC](https://phoenix233.com) Project.
 
 Microblog Stream Theme is licensed under the **GNU Affero General Public License version 3 or later** (`AGPL-3.0-or-later`). See [LICENSE](LICENSE) for the complete license text.
