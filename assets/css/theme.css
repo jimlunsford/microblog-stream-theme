@@ -1231,6 +1231,14 @@ body.bonumark-public.context-profile-page {
 .context-profile-page .profile-interest-list li:not(:last-child)::after {
   content: ", ";
 }
+/* Details: numbers and labels as on Account, a size down for the rail */
+.bonumark-public.context-profile-page .profile-stat strong {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.context-profile-page .profile-stat span {
+  color: #c9c2b5;
+}
 .context-profile-page .profile-link-list {
   display: flex;
   flex-wrap: wrap;
@@ -1419,12 +1427,12 @@ body.bonumark-public.context-profile-page {
   gap: 0.2rem 3rem;
   margin: 0.5rem 0 0.8rem;
 }
-.bonumark-public .account-stat {
+.bonumark-public :is(.account-stat, .profile-stat) {
   display: flex;
   align-items: baseline;
   gap: 0.55rem;
 }
-.bonumark-public .account-stat strong {
+.bonumark-public :is(.account-stat, .profile-stat) strong {
   min-width: 2ch;
   font-size: 1.5rem;
   font-weight: 800;
