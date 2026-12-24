@@ -2426,6 +2426,10 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .site-main::after {
     display: none;
   }
+  /* One photo at the top of the page: the road starts clear of its ring */
+  .bonumark-public .site-main:has(> .stream-single-card)::before {
+    clip-path: inset(84px -1px 0);
+  }
   .bonumark-public .stream-feed .stream-card::before,
   .bonumark-public .stream-pinned-feed .stream-card::before,
   .bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before,
