@@ -299,7 +299,7 @@ body.bonumark-public *::after {
 .bonumark-public .stream-site-nav::before {
   content: "";
   position: absolute;
-  inset: 0 0 -26px;
+  inset: 0 0 calc(var(--nav-fade, 26px) * -1);
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(#0f1116 66%, rgba(15, 17, 22, 0));
@@ -2723,17 +2723,23 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .stream-site-nav:has(li:nth-child(7) > a:not([href$="#create-account"]))::after {
     opacity: 1;
   }
+  .bonumark-public .stream-site-nav:has(li:nth-child(7) > a:not([href$="#create-account"])) {
+    --nav-fade: 8px;
+  }
 }
 
-/* Computers, with a long row of links: the sky gets taller, and the name drops under the row */
+/* Computers, with a long row of links: the sky gets taller, and the name drops under the row.
+   Where the bar behind the links is there from the start, it ends above the name. */
 @media (min-width: 901px) {
   body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(7) > a:not([href$="#create-account"])) {
     --hero: 398px;
+    --nav-fade: 8px;
   }
 }
 @media (min-width: 901px) and (max-width: 1023px) {
   body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(6) > a:not([href$="#create-account"])) {
     --hero: 398px;
+    --nav-fade: 8px;
   }
 }
 
@@ -2830,6 +2836,7 @@ body.bonumark-public .stream-public-notice.is-error {
       }
     }
     .bonumark-public .stream-site-nav::before {
+      --nav-fade: 26px;
       opacity: 0;
       animation: settle linear both;
       animation-timeline: scroll(root);
