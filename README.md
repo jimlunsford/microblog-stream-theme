@@ -1,14 +1,14 @@
 # Microblog Stream Theme
 
-Version: 3.0.0  
+Version: 3.0.1  
 Compatibility target: Bonumark Stream 0.8.11, with a minimum core version of 0.7.2  
-Validation status: v3.0.0 is an unreleased build for review; acceptance is recorded with the release decision.
+Validation status: v3.0.1 is an unreleased build for review; acceptance is recorded with the release decision.
 
 Microblog Stream is a personal Bonumark Stream presentation theme. Its design is called First Light: the page is a road at dawn, and the road's center line is the timeline. The theme uses Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
 ## What It Looks Like
 
-- **The scene.** Pages open on a sunrise over pine ridges, with the site name standing behind the trees. On a Profile, the cover photo is the scene.
+- **The scene.** Pages open on a sunrise over pine ridges, with the site name standing behind the trees. A long name takes another line, and the sky gets taller to hold it. On a Profile, the cover photo is the scene.
 - **The timeline.** Posts sit along the center line. The newest one carries the profile photo, older ones get amber reflectors, and a pinned one gets an orange diamond. On wide screens the dates move to the other lane.
 - **The signs.** The post count is a green highway sign at the roadside. Featured projects on a Profile are highway signs too. A preview puts up an orange sign that says Preview.
 - **Other people.** On Following and in a Conversation, each post carries its author's photo on the line, or their initial.
@@ -86,6 +86,33 @@ Edit `layouts/*.json` to change the composition of the declared Profile, Stream 
 Declare every image and font the page loads in `theme.json`, or Install Theme leaves it out. Give a changed picture or font a new file name: the stylesheet loads those files itself, so a browser that has the old one keeps it.
 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
+
+## v3.0.1: Long Names and Lighter Artwork
+
+Unreleased. Built for review; not a published release. Supersedes the v3.0.0 build, which was delivered for review and not released.
+
+- A site name too long for one line takes another, and the sky gets taller to hold it. v3.0.0 kept every name on one line, so a long one ran off the side of a phone. A single word wider than the line shrinks to fit.
+- Safari and Firefox cannot shrink text to fit yet. In them, the name on Home starts about 10% smaller on phones, so a word of 13 letters or so still fits. A longer word breaks onto the next line.
+- A long Profile name breaks into even lines. On phones it is a little smaller, so most names fit in two.
+- The font's | sign is as tall as its brackets. Overpass draws that sign 1.4 times the text size, and in a heading it ran through the lines above and below.
+- On inner pages on computers, the site name always stands below the links, so no name can run into them. This replaces the rules v3.0.0 had for a long row of links.
+- A long tagline runs on down the road instead of climbing into the trees, and the road's lines stop short of its letters.
+- A post count in the thousands fits its sign: any number where the browser can shrink text to fit, and up to 9,999 in Safari and Firefox.
+- Phones held upright get the artwork cut to their width, without the parts the road hides. The font leaves out the light weights, which the theme does not use, and the grain is a smaller file. The artwork and font a phone loads come to 101 KB instead of 193 KB.
+- Until the artwork arrives, Home opens on a sunrise over a flat, dark horizon, instead of a block of orange.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS, images, one font, and metadata only; the theme still contains no code.
+
+## v3.0.1 Validation
+
+Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on saved copies of public pages:
+
+- The package installs and activates through Settings, Themes, Install Theme, both over v3.0.0 and on a site without the theme. Theme Health says Safe to activate.
+- Core's public page tour at 1440 and 390 pixels wide, with reduced motion on: 96 of 100 screens look the same as on v3.0.0. The other four are Profiles on phones, where the name is smaller.
+- Twelve site and Profile names, from two characters to 47, one of them a single word of 39 letters; long, short, and missing taglines; counts from 1 to 123,456; and menus of three, six, and eight links, at 17 widths from 320 to 1920 pixels, in Chromium 159, Firefox 155, and WebKit 26.6. Nothing is cut off, overlaps, or scrolls sideways, except a count of 10,000 or more in Firefox and WebKit.
+- With the same name, the sunrise and the scroll effects match v3.0.0 at every point checked.
+- Lighthouse 13.9 scores a phone's Home at 97 on a server that sends stylesheets and scripts uncompressed over HTTP/1.1. v3.0.0 scores 94 there. With compression on, v3.0.1 scores 99.
+
+Not verified: Safari itself, real phones, and live federation. Cores v0.8.1 and v0.7.2 were not run again; their header markup is the same as v0.8.11's.
 
 ## v3.0.0: First Light
 

@@ -1,7 +1,7 @@
 {
   "name": "Microblog Stream",
   "slug": "microblog-stream",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": "Bonumark",
   "description": "First Light: a road at dawn, where the center line is the timeline. Original artwork, one font, no scripts, with declarative Profile, Stream Card, and Home layouts.",
   "screenshot": "assets/images/screenshot.png",

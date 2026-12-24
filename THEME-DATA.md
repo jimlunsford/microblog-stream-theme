@@ -1,6 +1,6 @@
 # Theme Data Boundary
 
-Microblog Stream v3.0.0 is a code-free Bonumark Stream theme targeting v0.8.11, with a minimum core version of v0.7.2, using Declarative Layout Schema 1 on selected public surfaces.
+Microblog Stream v3.0.1 is a code-free Bonumark Stream theme targeting v0.8.11, with a minimum core version of v0.7.2, using Declarative Layout Schema 1 on selected public surfaces.
 
 Core prepares application data, validates theme composition, and renders all public component markup. The theme declares safe composition through JSON, styles the core-owned markup through CSS, and reads settings declared in `theme.json`.
 
@@ -24,6 +24,14 @@ Not allowed:
 - app helpers
 - database logic
 - permission logic
+
+## v3.0.1 Adjustment
+
+The header is as tall as its content. The site name wraps, and the scene hangs from the name's last line, so a long name gets more sky and a long tagline gets more road. Core's header markup is unchanged: the wrappers around the name step aside in CSS, and the scene's layers are placed on the header's grid.
+
+`theme.json` declares fourteen images, counting the screenshot, and one font. The layouts, settings, and capability declarations are unchanged from v3.0.0.
+
+No PHP, JavaScript, HTML templates, SVG files, routes, forms, account data, or federation logic are included in the theme.
 
 ## v3.0.0 Adjustment
 
