@@ -87,13 +87,18 @@ Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or a
 
 Unreleased. Built for review; not a published release.
 
-- A new design, First Light, replaces the compact dark cards; What It Looks Like describes it. The stylesheet is new, and it is about 2,900 lines instead of about 5,400.
+- A new design, First Light, replaces the compact dark cards; What It Looks Like describes it. The stylesheet is new, and it is about 3,000 lines instead of about 5,400.
 - The theme ships its own font and artwork for the first time: Overpass and nine pictures. Nothing loads from another site.
 - Following and Conversation run along the same road as Home. Each post shows its author's name, handle, and date, with their photo or initial on the line. Content warnings open and close, and deleted posts go dark. One photo or several always show whole, and a photo that fails to load shows its description. Audio and video links, active Like and Boost, delivery errors, and empty pages have their own styles.
 - Replies from other sites in a post's comments keep long names, addresses, and code inside the column.
+- Messages on the Account page and in comments sit on a plate in the column, each kind with its own color and road sign shape: a green square for success, a red octagon for an error, an amber diamond for a warning, and a plain dot for information.
+- A link to a post's comments lands with the heading clear of the bar behind the links.
 - Profile Details sets each number apart from its label. A Profile without a cover photo keeps its name and photo, and a person without a photo gets their initial.
 - A preview shows an orange Preview sign where the post count stands.
 - A long row of links gets room. With seven or more, inner pages have a taller sky on computers, so the links and the site name do not meet. On phones, a row that scrolls fades at its edge, and an arrow points the way until the last link.
+- The bar behind the links stays off the site name. With reduced motion on, or in a browser without scroll timelines, the bar is there from the start, so inner pages have the taller sky with any number of links, and on phones and tablets the bar ends above the name.
+- The road starts clear of the photo's ring on a single post and on the Account page, with or without a message above it.
+- Add a Place has the theme's buttons.
 - Removes three settings that do nothing in this design: Show header status, Header status label, and Menu button label. Show post count and Show page updated date stay.
 - Every control shows keyboard focus, in amber on the road and in ink on the journal page.
 - Every fix listed under v2.2.0 still holds. The pinned post's orange border is now its orange diamond.
