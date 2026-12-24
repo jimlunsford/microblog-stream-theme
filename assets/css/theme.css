@@ -584,7 +584,6 @@ body.bonumark-public *::after {
   border: 2px solid var(--keyline);
   border-radius: 8px;
   pointer-events: none;
-  transition: border-color 0.15s;
 }
 .bonumark-public .stream-link-preview:hover::after {
   border-color: var(--amber);
@@ -1418,10 +1417,6 @@ body.bonumark-public.context-profile-page {
   font-size: 2.5rem;
   font-weight: 900;
   line-height: 1;
-  transition: translate 0.15s;
-}
-.context-profile-page .profile-featured-item:hover .profile-featured-arrow {
-  translate: 6px 0;
 }
 
 /* ---------- Search and sign in ---------- */
@@ -2782,6 +2777,15 @@ body.bonumark-public .stream-public-notice.is-error {
 
 /* ---------- Motion. The sun comes up once. After that, only your scroll moves anything. ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  .bonumark-public .stream-link-preview::after {
+    transition: border-color 0.15s;
+  }
+  .context-profile-page .profile-featured-arrow {
+    transition: translate 0.15s;
+  }
+  .context-profile-page .profile-featured-item:hover .profile-featured-arrow {
+    translate: 6px 0;
+  }
   .context-home-stream-home .site-title-group::before {
     animation: sunrise 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
