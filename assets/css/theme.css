@@ -14,7 +14,7 @@ Sections:
 6. Inner pages, single posts and comments
 7. Following and Conversation
 8. Profile
-9. Search, sign in and account
+9. Search, sign in, messages and account
 10. Pages and long-form parts
 11. The Profile editor
 12. The composer, post tools, pins, photos and places
@@ -1496,6 +1496,56 @@ body.bonumark-public.context-profile-page {
     inset 0 0 0 6px rgba(23, 16, 6, 0.85);
 }
 
+/* Messages, on Account and in comments: a plate, and a road sign's shape to say what kind */
+.bonumark-public :is(.account-notice, .comment-notice) {
+  --kind: var(--dust);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.85rem;
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.15rem 0.75rem 1.05rem;
+  border-radius: 10px;
+  background: var(--plate);
+  box-shadow: inset 0 0 0 2px var(--kind);
+  color: var(--paint-bright);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bonumark-public :is(.account-notice, .comment-notice)::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin-top: 0.16em;
+  border-radius: 50%;
+  background: var(--kind);
+}
+.bonumark-public .account-notice-success {
+  --kind: #3f9a6c;
+}
+.bonumark-public .account-notice-success::before {
+  border-radius: 3px;
+}
+.bonumark-public .account-notice-warning {
+  --kind: var(--amber);
+}
+.bonumark-public .account-notice-warning::before {
+  rotate: 45deg;
+  scale: 0.9;
+  border-radius: 3px;
+}
+.bonumark-public :is(.account-notice-error, .comment-notice[role="alert"]) {
+  --kind: #e0705f;
+}
+.bonumark-public :is(.account-notice-error, .comment-notice[role="alert"])::before {
+  border-radius: 0;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+.bonumark-public .site-main > .account-notice {
+  width: min(100% - 2.5rem, var(--col));
+  margin: 0 auto 14px;
+}
+
 /* Account */
 .bonumark-public .stream-state-card .meta {
   font-size: 1rem;
@@ -2587,7 +2637,7 @@ body.bonumark-public .stream-public-notice.is-error {
     font-size: 1.6rem;
   }
   .bonumark-public .stream-single-shell > .stream-comments,
-  .bonumark-public :is(.stream-comments-mount, .stream-state-card, .following-conversation-nav) {
+  .bonumark-public :is(.stream-comments-mount, .stream-state-card, .following-conversation-nav, .site-main > .account-notice) {
     width: auto;
     max-width: 640px;
     margin-inline: calc(var(--line-x) + var(--gut)) 20px;
