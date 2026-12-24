@@ -2759,6 +2759,18 @@ body.bonumark-public .stream-public-notice.is-error {
   }
 }
 
+/* Too narrow for one row of actions, on Following: the links first, then Like and Boost together */
+@media (max-width: 559px) {
+  .bonumark-public .following-actions:is(:has(> a:nth-child(3)), :has(.is-active))::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+  .bonumark-public .following-actions > form {
+    order: 2;
+  }
+}
+
 /* Past the edge of the artwork, the scene fades out */
 @media (min-width: 3100px) {
   .bonumark-public .site-header-inner,
