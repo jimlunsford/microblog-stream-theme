@@ -299,8 +299,9 @@ body.bonumark-public *::after {
   padding: 0 0 0 0;
   width: min(100% - 1.5rem, 1222px);
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.35rem;
+  gap: 0 0.35rem;
 }
 .bonumark-public .site-nav-list li:has(> a[href$="#create-account"]) {
   display: none;
@@ -737,7 +738,7 @@ body.bonumark-public:not(.context-home-stream-home) {
   top: var(--lift);
 }
 .bonumark-public:not(.context-home-stream-home) .site-title {
-  top: 25px;
+  top: calc(var(--hero) - 329px);
   font-size: 68px;
 }
 .bonumark-public:not(.context-home-stream-home) .site-tagline {
@@ -2294,6 +2295,7 @@ body.bonumark-public .stream-public-notice.is-error {
     border-width: 0 4px;
   }
   .bonumark-public .site-nav-list {
+    flex-wrap: nowrap;
     justify-content: space-between;
     width: auto;
     max-width: 560px;
@@ -2302,6 +2304,7 @@ body.bonumark-public .stream-public-notice.is-error {
     gap: 0;
     overflow-x: auto;
     scrollbar-width: none;
+    scroll-padding-inline: 48px;
   }
   .bonumark-public .site-nav-list li {
     flex: none;
@@ -2597,7 +2600,48 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .site-nav-list {
     max-width: none;
     justify-content: flex-end;
+    justify-content: safe flex-end;
     gap: 0.4rem;
+  }
+}
+
+/* Phones, with more links than fit: the row fades out where it goes on, and a chevron points the way */
+.bonumark-public .stream-site-nav::after {
+  content: "\203a";
+  content: "\203a" / "";
+  position: absolute;
+  right: 7px;
+  top: 0;
+  height: 52px;
+  display: grid;
+  align-items: center;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--amber);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (max-width: 479px) {
+  .bonumark-public .site-nav-list:has(> li:nth-child(7) > a:not([href$="#create-account"])) {
+    padding-right: 48px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent calc(100% - 18px));
+    mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent calc(100% - 18px));
+  }
+  .bonumark-public .stream-site-nav:has(li:nth-child(7) > a:not([href$="#create-account"]))::after {
+    opacity: 1;
+  }
+}
+
+/* Computers, with a long row of links: the sky gets taller, and the name drops under the row */
+@media (min-width: 901px) {
+  body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(7) > a:not([href$="#create-account"])) {
+    --hero: 398px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1099px) {
+  body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(6) > a:not([href$="#create-account"])) {
+    --hero: 398px;
   }
 }
 
@@ -2681,6 +2725,53 @@ body.bonumark-public .stream-public-notice.is-error {
     @keyframes settle {
       to {
         opacity: 1;
+      }
+    }
+    /* a row of links that scrolls fades only where there are more, and drops its chevron at the end */
+    .bonumark-public .stream-site-nav {
+      timeline-scope: --links;
+    }
+    .bonumark-public .site-nav-list {
+      scroll-timeline: --links inline;
+      animation: more-links linear both;
+      animation-timeline: --links;
+    }
+    .bonumark-public .stream-site-nav::after {
+      animation: more-ahead linear both;
+      animation-timeline: --links;
+    }
+    @media (max-width: 479px) {
+      .bonumark-public .site-nav-list:has(> li:nth-child(7) > a:not([href$="#create-account"])) {
+        padding-right: 0.55rem;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .bonumark-public .stream-site-nav:has(li:nth-child(7) > a:not([href$="#create-account"]))::after {
+        opacity: 0;
+      }
+    }
+    @keyframes more-links {
+      0% {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent calc(100% - 18px));
+        mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent calc(100% - 18px));
+      }
+      6%,
+      94% {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 46px), transparent calc(100% - 18px));
+        mask-image: linear-gradient(90deg, transparent, #000 32px calc(100% - 46px), transparent calc(100% - 18px));
+      }
+      100% {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px);
+        mask-image: linear-gradient(90deg, transparent, #000 32px);
+      }
+    }
+    @keyframes more-ahead {
+      0%,
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
       }
     }
     /* reflectors catch your headlights as they come up the road */
