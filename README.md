@@ -1,8 +1,8 @@
 # Microblog Stream Theme
 
-Version: 3.0.1  
+Version: 3.0.2  
 Compatibility target: Bonumark Stream 0.8.11, with a minimum core version of 0.7.2  
-Validation status: v3.0.1 is an unreleased build for review; acceptance is recorded with the release decision.
+Validation status: v3.0.2 is an unreleased build for review; acceptance is recorded with the release decision.
 
 Microblog Stream is a personal Bonumark Stream presentation theme. Its design is called First Light: the page is a road at dawn, and the road's center line is the timeline. The theme uses Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
@@ -87,6 +87,26 @@ Declare every image and font the page loads in `theme.json`, or Install Theme le
 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
 
+## v3.0.2: Room for Four Digits
+
+Unreleased. Built for review; not a published release.
+
+- The post count sign has room for any count up to 9,999, in every browser. v3.0.1 left that to the browser's own shrinking. Chrome skips the shrink when a line is only a few pixels too wide, which happens most on phones, and Safari and Firefox do not have it. Many counts from 1,000 up ran onto the sign's white border.
+- To make the room, the sign is 104 pixels wide instead of 92 on computers, and 72 instead of 66 on phones and tablets, and the number is a little smaller. The sign is the same height at every count.
+- A count of 10,000 or more can still touch the border.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
+
+## v3.0.2 Validation
+
+Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on saved copies of public pages:
+
+- Every count from 1 to 9,999, in Chromium 159 at ten widths from 320 to 1920 pixels and pixel densities from 1 to 3, and in Firefox 155 and WebKit 26.6 at 390 and 1440 pixels. None touches the border.
+- The names, taglines, and menus from v3.0.1's check, again at a pixel density of 3, in all three browsers. Nothing is cut off, overlaps, or scrolls sideways.
+- Core's public page tour at 1440 and 390 pixels wide. Only the sign differs from v3.0.1.
+- The package installs and activates through Settings, Themes, Install Theme, over v3.0.1. Theme Health says Safe to activate.
+
+Not verified: Safari itself, real phones, and live federation. Cores v0.8.1 and v0.7.2 were not run again.
+
 ## v3.0.1: Long Names and Lighter Artwork
 
 Unreleased. Built for review; not a published release. Supersedes the v3.0.0 build, which was delivered for review and not released.
@@ -97,7 +117,7 @@ Unreleased. Built for review; not a published release. Supersedes the v3.0.0 bui
 - The font's | sign is as tall as its brackets. Overpass draws that sign 1.4 times the text size, and in a heading it ran through the lines above and below.
 - On inner pages on computers, the site name always stands below the links, so no name can run into them. This replaces the rules v3.0.0 had for a long row of links.
 - A long tagline runs on down the road instead of climbing into the trees, and the road's lines stop short of its letters.
-- A post count in the thousands fits its sign: any number where the browser can shrink text to fit, and up to 9,999 in Safari and Firefox.
+- A post count in the thousands shrinks toward its sign. That was not enough, and v3.0.2 finishes it.
 - Phones held upright get the artwork cut to their width, without the parts the road hides. The font leaves out the light weights, which the theme does not use, and the grain is a smaller file. The artwork and font a phone loads come to 101 KB instead of 193 KB.
 - Until the artwork arrives, Home opens on a sunrise over a flat, dark horizon, instead of a block of orange.
 - No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS, images, one font, and metadata only; the theme still contains no code.
@@ -108,7 +128,7 @@ Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on 
 
 - The package installs and activates through Settings, Themes, Install Theme, both over v3.0.0 and on a site without the theme. Theme Health says Safe to activate.
 - Core's public page tour at 1440 and 390 pixels wide, with reduced motion on: 96 of 100 screens look the same as on v3.0.0. The other four are Profiles on phones, where the name is smaller.
-- Twelve site and Profile names, from two characters to 47, one of them a single word of 39 letters; long, short, and missing taglines; counts from 1 to 123,456; and menus of three, six, and eight links, at 17 widths from 320 to 1920 pixels, in Chromium 159, Firefox 155, and WebKit 26.6. Nothing is cut off, overlaps, or scrolls sideways, except a count of 10,000 or more in Firefox and WebKit.
+- Twelve site and Profile names, from two characters to 47, one of them a single word of 39 letters; long, short, and missing taglines; and menus of three, six, and eight links, at 17 widths from 320 to 1920 pixels, in Chromium 159, Firefox 155, and WebKit 26.6. Nothing is cut off, overlaps, or scrolls sideways. The only count in the thousands tried was 1,204, at a pixel density of 1, and that missed what v3.0.2 fixes.
 - With the same name, the sunrise and the scroll effects match v3.0.0 at every point checked.
 - Lighthouse 13.9 scores a phone's Home at 97 on a server that sends stylesheets and scripts uncompressed over HTTP/1.1. v3.0.0 scores 94 there. With compression on, v3.0.1 scores 99.
 

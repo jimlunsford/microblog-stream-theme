@@ -1,5 +1,5 @@
 /*
-Microblog Stream Theme v3.0.1 for Bonumark Stream: First Light
+Microblog Stream Theme v3.0.2 for Bonumark Stream: First Light
 Code-free presentation package.
 
 A road at dawn. The center line is the timeline. Original artwork, one font,
@@ -229,13 +229,15 @@ body.bonumark-public *::after {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+/* Chrome leaves a line alone when it is over by less than 2px times the screen's density, so the margin beside a
+   name has to stay wider than that. */
 @supports (text-fit: shrink) {
   .bonumark-public :is(.site-title, .profile-hero-body h1) {
     overflow-wrap: normal;
     text-fit: shrink consistent;
   }
   .bonumark-public .meta-chip-count {
-    text-fit: shrink per-line-all; /* five digits still fit the sign */
+    text-fit: shrink per-line-all; /* for 10,000 and up */
   }
 }
 .bonumark-public .site-title a {
@@ -290,7 +292,7 @@ body.bonumark-public *::after {
   background: rgba(233, 228, 218, 0.17);
 }
 
-/* The post count is a road sign. In a preview, its place goes to a work-zone sign. */
+/* The post count is a road sign, with room for four digits. In a preview, its place goes to a work-zone sign. */
 .bonumark-public .site-meta-chips {
   position: absolute;
   z-index: 2;
@@ -305,10 +307,10 @@ body.bonumark-public *::after {
 .bonumark-public .is-preview-mode .meta-chip-status {
   display: block;
   position: absolute;
-  left: min(calc(50% + 506px), calc(100% - 116px));
+  left: min(calc(50% + 500px), calc(100% - 128px));
   top: calc(336px - var(--scene) + var(--road));
-  width: 92px;
-  padding: 9px 8px 7px;
+  width: 104px;
+  padding: 10px 7px 8px;
   text-align: center;
   word-spacing: 100vw;
   font-size: 15px;
@@ -322,7 +324,7 @@ body.bonumark-public *::after {
     inset 0 0 0 5px rgba(255, 255, 255, 0.86);
 }
 .bonumark-public .meta-chip-count::first-line {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -2465,7 +2467,7 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .site-tagline {
     --clear: 36px;
     --foot: 14px;
-    margin-inline: calc(var(--line-x) + var(--gut)) 96px;
+    margin-inline: calc(var(--line-x) + var(--gut)) 102px;
     max-width: 250px;
     font-size: 1.0625rem;
     line-height: 1.3;
@@ -2475,8 +2477,8 @@ body.bonumark-public .stream-public-notice.is-error {
     left: auto;
     right: 22px;
     top: calc(222px - var(--scene) + var(--road));
-    width: 66px;
-    padding: 6px 6px 5px;
+    width: 72px;
+    padding: 7px 5px 6px;
     font-size: 12px;
     border-radius: 7px;
     box-shadow:
@@ -2492,7 +2494,7 @@ body.bonumark-public .stream-public-notice.is-error {
       inset 0 0 0 3.5px rgba(23, 16, 6, 0.85);
   }
   .bonumark-public .meta-chip-count::first-line {
-    font-size: 24px;
+    font-size: 22px;
   }
   .bonumark-public .meta-chip-count::before,
   .bonumark-public .is-preview-mode .meta-chip-status::before {
@@ -2806,17 +2808,11 @@ body.bonumark-public .stream-public-notice.is-error {
   }
 }
 
-/* Where the browser cannot shrink text to fit, names and counts start smaller */
+/* Where the browser cannot shrink text to fit, names start smaller */
 @supports not (text-fit: shrink) {
-  .bonumark-public .meta-chip-count::first-line {
-    font-size: 30px; /* room for four digits */
-  }
   @media (max-width: 900px) {
     body.bonumark-public {
       --name: min(14.4vw, 76px);
-    }
-    .bonumark-public .meta-chip-count::first-line {
-      font-size: 21px;
     }
   }
 }
