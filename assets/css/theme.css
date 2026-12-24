@@ -12,13 +12,14 @@ Sections:
 4. Posts, link previews, actions and Load More
 5. Footer: the night before
 6. Inner pages, single posts and comments
-7. Profile
-8. Search, sign in and account
-9. Pages and long-form parts
-10. The Profile editor
-11. The composer, post tools, pins, photos and places
-12. Wide screens, phones, tablets and very wide screens
-13. Motion
+7. Following and Conversation
+8. Profile
+9. Search, sign in and account
+10. Pages and long-form parts
+11. The Profile editor
+12. The composer, post tools, pins, photos and places
+13. Wide screens, phones, tablets and very wide screens
+14. Motion
 */
 @font-face {
   font-family: "Overpass";
@@ -350,11 +351,13 @@ body.bonumark-public *::after {
 }
 
 /* In a feed, each post paints its own stretch. The dashes always come out whole, and every reflector lands mid-gap, like a real road. */
-.bonumark-public .site-main:has(.stream-feed)::before {
+.bonumark-public .site-main:has(.stream-feed, .following-feed)::before {
   display: none;
 }
 .bonumark-public .stream-feed .stream-card::before,
 .bonumark-public .stream-pinned-feed .stream-card::before,
+.bonumark-public .following-card::before,
+.bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before,
 .bonumark-public .stream-compose::before,
 .bonumark-public .pagination-load-more::before,
 .bonumark-public .site-main:has(.stream-feed) .stream-state-card::before {
@@ -370,6 +373,9 @@ body.bonumark-public *::after {
 }
 .bonumark-public .stream-feed .stream-card:first-child::before {
   top: 45px;
+}
+.bonumark-public .stream-feed .stream-card:first-child::before,
+.bonumark-public .following-feed-item:first-child .following-card::before {
   opacity: 1;
   -webkit-mask: linear-gradient(#000, rgba(0, 0, 0, 0.66) 420px);
   mask: linear-gradient(#000, rgba(0, 0, 0, 0.66) 420px);
@@ -455,7 +461,8 @@ body.bonumark-public *::after {
   line-height: 1.4;
   font-weight: 600;
 }
-.bonumark-public :is(.stream-card-author, .stream-card-separator) {
+.bonumark-public .stream-card-author:not(.following-actor),
+.bonumark-public .stream-card-separator {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -772,6 +779,21 @@ body.bonumark-public:not(.context-home-stream-home) {
   height: 40px;
   border-radius: 50%;
 }
+.bonumark-public .comment-avatar .stream-author-initials {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding-top: 0.14em;
+  border-radius: 50%;
+  background: #2b2e36;
+  color: var(--paint-bright);
+  font-weight: 800;
+  line-height: 1;
+}
+.bonumark-public .comment-body {
+  overflow-wrap: anywhere;
+}
 .bonumark-public .comment-meta {
   display: flex;
   flex-wrap: wrap;
@@ -786,6 +808,278 @@ body.bonumark-public:not(.context-home-stream-home) {
 }
 .bonumark-public .comment-body p {
   margin: 0.2rem 0 0;
+}
+/* A reply from another site can bring quotes, lists and code */
+.bonumark-public .comment-body .comment-federated-content > :not(:first-child) {
+  margin: 0.6em 0 0;
+}
+.bonumark-public .comment-federated-content ul {
+  list-style: disc;
+}
+.bonumark-public .comment-federated-content blockquote {
+  margin: 0.4rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--amber);
+}
+
+/* ---------- Following and Conversation: other people on the same road ---------- */
+.bonumark-public .following-feed {
+  display: block;
+}
+/* Every post here has a face, so every marker is one. No photo, and the initial rides instead. */
+.bonumark-public .following-card {
+  --face: 38px;
+  --face-top: 23px;
+  --face-light: 0 0 0 3px var(--amber), 0 0 26px 6px rgba(249, 150, 40, 0.24);
+  --date-gap: 42px; /* center line to date */
+}
+/* Following lights its newest post. A conversation lights the one you opened. */
+.bonumark-public :is(.following-feed-item:first-child .stream-card-clickable, .following-feed-item:has(.following-reply-region) .following-card) {
+  --face: 54px;
+  --face-top: 24px;
+  --face-light: 0 0 0 4px var(--amber), 0 0 0 9px var(--asphalt), 0 0 44px 10px rgba(249, 115, 22, 0.4);
+  --date-gap: 52px;
+  --road-from: 45px;
+  --stripe: 100px; /* so a short post still gets two dashes, not one long one */
+}
+.bonumark-public .following-card::before {
+  top: var(--road-from, 13px);
+  background-size: 6px var(--stripe, 108px);
+}
+/* The road runs out after the last post */
+.bonumark-public .following-feed-item:last-child :is(.following-card:last-child, .stream-compose)::before {
+  -webkit-mask: linear-gradient(#000 calc(100% - 150px), transparent);
+  mask: linear-gradient(#000 calc(100% - 150px), transparent);
+}
+.bonumark-public .following-card .following-avatar {
+  top: var(--face-top);
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  background: var(--plate);
+  box-shadow: var(--face-light);
+}
+.bonumark-public .following-avatar > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.bonumark-public .following-avatar img {
+  display: block;
+}
+.bonumark-public .following-avatar .stream-author-initials {
+  display: grid;
+  place-items: center;
+  padding-top: 0.14em;
+  font-size: calc(var(--face) * 0.48);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--paint-bright);
+}
+.bonumark-public .following-card-header {
+  flex-wrap: wrap;
+  gap: 0 0.55rem;
+}
+.bonumark-public .following-actor {
+  min-width: 0;
+  color: var(--paint-bright);
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.bonumark-public .following-handle {
+  min-width: 0;
+  color: var(--dust);
+  font-weight: 500;
+}
+
+/* The hook is your habit, not everyone's. Theirs opens quieter, so a long one still reads. */
+.bonumark-public .following-content > p:first-child {
+  margin-bottom: 0.7em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.004em;
+}
+
+/* A content warning is a caution sign. Open it and the post is under it. */
+.bonumark-public .following-sensitive > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.9rem;
+  min-height: 60px;
+  padding: 0.95rem 1.15rem 0.8rem;
+  border-radius: 12px;
+  background: var(--plate);
+  box-shadow:
+    inset 0 0 0 5px var(--plate),
+    inset 0 0 0 7px var(--keyline);
+  color: var(--paint-bright);
+  font-weight: 700;
+  line-height: 1.35;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.bonumark-public .following-sensitive > summary::-webkit-details-marker {
+  display: none;
+}
+.bonumark-public .following-sensitive > summary::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  margin: -3px 0 0 4px;
+  rotate: 45deg;
+  border-radius: 3px;
+  background: var(--amber);
+}
+.bonumark-public .following-sensitive > summary::after {
+  content: "Show";
+  content: "Show" / "";
+  color: var(--ember-text);
+}
+.bonumark-public .following-sensitive[open] > summary::after {
+  content: "Hide";
+  content: "Hide" / "";
+}
+.bonumark-public .following-sensitive > summary:hover {
+  box-shadow:
+    inset 0 0 0 5px var(--plate),
+    inset 0 0 0 7px var(--amber);
+}
+.bonumark-public .following-sensitive[open] > summary {
+  margin-bottom: 1.1rem;
+}
+.bonumark-public .following-summary {
+  margin: 0 0 0.5rem;
+  color: var(--dust);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Deleted: the marker goes dark */
+.bonumark-public .following-card.is-deleted {
+  --face-light: 0 0 0 3px #5b574f;
+}
+.bonumark-public .following-card.is-deleted .following-avatar > * {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+.bonumark-public .following-tombstone p {
+  margin: 0;
+  color: var(--dust);
+}
+
+/* Photos show whole, whatever their shape, on a dark mat. A photo that is gone leaves its description there. */
+.bonumark-public .following-media {
+  display: grid;
+  gap: 8px;
+}
+.bonumark-public .following-media :is(img, video) {
+  max-height: var(--col);
+  object-fit: contain;
+  background: #0c0d11;
+}
+.bonumark-public .following-media img {
+  position: relative;
+  color: var(--dust);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+/* Only a photo that did not load draws this */
+.bonumark-public .following-media img::after {
+  content: "Photo unavailable. " attr(alt);
+  position: absolute;
+  inset: 0;
+  padding: 1.1rem 1.25rem;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0c0d11;
+}
+.bonumark-public .following-media-alt {
+  margin: 0;
+  color: var(--dust);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.bonumark-public .following-media-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  justify-self: start;
+  min-height: 46px;
+  padding: 0.55rem 1.15rem 0.4rem 1rem;
+  border-radius: 9px;
+  background: var(--plate);
+  box-shadow:
+    inset 0 0 0 3px var(--plate),
+    inset 0 0 0 5px var(--keyline);
+  color: var(--paint-bright);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.bonumark-public .following-media-link::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 14px;
+  margin-top: -3px;
+  background: var(--amber);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.bonumark-public .following-media-link:hover {
+  box-shadow:
+    inset 0 0 0 3px var(--plate),
+    inset 0 0 0 5px var(--amber);
+}
+
+/* What you have liked or boosted is lit */
+.bonumark-public .following-actions .is-active {
+  color: var(--amber);
+}
+.bonumark-public .following-actions .is-active::before {
+  content: "";
+  width: 11px;
+  height: 7px;
+  margin-top: -3px;
+  border-radius: 2px;
+  background: linear-gradient(#ffd98a, #f0a321 55%, #b26d10);
+  box-shadow: 0 0 12px 3px rgba(249, 150, 40, 0.42);
+}
+.bonumark-public .following-action-error {
+  margin: 0.5rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 5px solid #e0705f;
+  color: #ffb3a6;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Conversation */
+.bonumark-public .following-conversation-nav {
+  width: min(100% - 2.5rem, var(--col));
+  margin: 0 auto;
+}
+.bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before {
+  top: -26px;
+  opacity: 1;
+}
+.bonumark-public .following-back {
+  margin-left: -0.6rem;
+}
+.bonumark-public .following-reply-region {
+  padding: 0;
+  border: 0;
+  scroll-margin-top: 70px;
+}
+.bonumark-public .following-reply-region .stream-compose::before {
+  top: 7px;
+  bottom: -43px;
+  opacity: 0.66;
 }
 
 /* ---------- Profile: the cover photo is the scene ---------- */
@@ -1198,13 +1492,13 @@ body.bonumark-public.context-profile-page {
 .bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content) h4 {
   font-size: 1em;
 }
-.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content) :is(ul, ol) {
+.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content, .comment-federated-content) :is(ul, ol) {
   padding-left: 1.35rem;
 }
-.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content) li {
+.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content, .comment-federated-content) li {
   margin: 0.3em 0;
 }
-.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content) li::marker {
+.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content, .comment-federated-content) li::marker {
   color: var(--amber);
   font-weight: 700;
 }
@@ -1215,7 +1509,7 @@ body.bonumark-public.context-profile-page {
   background: repeating-linear-gradient(90deg, var(--amber) 0 46px, transparent 46px 108px);
   opacity: 0.7;
 }
-.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content) :not(pre) > code {
+.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content, .comment-federated-content) :not(pre) > code {
   padding: 0.12em 0.38em 0.04em;
   border-radius: 5px;
   background: var(--plate);
@@ -1782,7 +2076,7 @@ body.bonumark-public .stream-card-location-copy :is(strong, span) {
 .bonumark-public .stream-card-location-copy span {
   color: var(--dust);
 }
-.bonumark-public .stream-card-content pre {
+.bonumark-public :is(.stream-card-content, .comment-federated-content) pre {
   overflow-x: auto;
   padding: 1rem 1.1rem;
   border-radius: 10px;
@@ -1873,7 +2167,8 @@ body.bonumark-public .stream-public-notice.is-error {
 
 /* ---------- Wide screens: dates move to the other lane ---------- */
 @media (min-width: 1250px) {
-  .bonumark-public .stream-card-headerline {
+  .bonumark-public .stream-card-headerline:not(.following-card-header),
+  .bonumark-public .following-time {
     position: absolute;
     right: calc(100% + var(--gut) + 34px);
     top: 30px;
@@ -1883,6 +2178,10 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .stream-feed .stream-card:first-child .stream-card-headerline,
   .bonumark-public :is(.stream-single-card, .stream-card-pinned) .stream-card-headerline {
     right: calc(100% + var(--gut) + 52px);
+  }
+  .bonumark-public .following-time {
+    right: calc(100% + var(--gut) + var(--date-gap));
+    top: 32px;
   }
 }
 
@@ -1991,6 +2290,7 @@ body.bonumark-public .stream-public-notice.is-error {
   }
   .bonumark-public .stream-feed .stream-card::before,
   .bonumark-public .stream-pinned-feed .stream-card::before,
+  .bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before,
   .bonumark-public .stream-compose::before,
   .bonumark-public .pagination-load-more::before,
   .bonumark-public .site-main:has(.stream-feed) .stream-state-card::before {
@@ -2000,6 +2300,14 @@ body.bonumark-public .stream-public-notice.is-error {
   }
   .bonumark-public .stream-feed .stream-card:first-child::before {
     top: 27px;
+  }
+  .bonumark-public .following-card::before {
+    left: calc(var(--gut) * -1 - 2.5px);
+    width: 5px;
+    background-size: 5px var(--stripe);
+  }
+  .bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before {
+    top: -14px;
   }
   .bonumark-public .stream-compose::before {
     left: 3.5px;
@@ -2031,6 +2339,25 @@ body.bonumark-public .stream-public-notice.is-error {
       0 0 0 7px var(--asphalt),
       0 0 30px 6px rgba(249, 115, 22, 0.42);
   }
+  .bonumark-public .following-card {
+    --face: 28px;
+    --face-top: 21px;
+    --face-light: 0 0 0 2.5px var(--amber), 0 0 20px 4px rgba(249, 150, 40, 0.24);
+    --stripe: 80px;
+  }
+  .bonumark-public :is(.following-feed-item:first-child .stream-card-clickable, .following-feed-item:has(.following-reply-region) .following-card) {
+    --face: 32px;
+    --face-top: 22px;
+    --face-light: 0 0 0 3px var(--amber), 0 0 0 7px var(--asphalt), 0 0 30px 6px rgba(249, 115, 22, 0.42);
+    --road-from: 27px;
+    --stripe: 80px;
+  }
+  .bonumark-public .following-actor {
+    font-size: 1.0625rem;
+  }
+  .bonumark-public .following-handle {
+    font-size: 0.95rem;
+  }
   .bonumark-public .stream-link-preview {
     grid-template-columns: 88px minmax(0, 1fr);
   }
@@ -2050,6 +2377,10 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .stream-card-content > p:first-child {
     font-size: 1.3125rem;
     line-height: 1.32;
+  }
+  .bonumark-public .following-content > p:first-child {
+    font-size: 1.1875rem;
+    line-height: 1.42;
   }
   body.bonumark-public:not(.context-home-stream-home) {
     --hero: 264px;
@@ -2071,6 +2402,10 @@ body.bonumark-public .stream-public-notice.is-error {
     width: auto;
     max-width: 690px;
     margin: 2px 16px 22px;
+  }
+  .bonumark-public .following-reply-region .stream-compose::before {
+    top: 11px;
+    bottom: -35px;
   }
   .bonumark-public .stream-compose-inner {
     padding: 14px 18px 12px;
@@ -2105,7 +2440,7 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .stream-single-card .stream-card-content > p:first-child {
     font-size: 1.6rem;
   }
-  .bonumark-public :is(.stream-comments-mount, .stream-state-card) {
+  .bonumark-public :is(.stream-comments-mount, .stream-state-card, .following-conversation-nav) {
     width: auto;
     max-width: 640px;
     margin-inline: calc(var(--line-x) + var(--gut)) 20px;
@@ -2209,6 +2544,24 @@ body.bonumark-public .stream-public-notice.is-error {
     max-width: none;
     justify-content: flex-end;
     gap: 0.4rem;
+  }
+}
+
+/* Room for two photos side by side, on Following. An odd one goes first, across both. */
+@media (min-width: 560px) {
+  .bonumark-public .following-media.is-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bonumark-public .following-media.is-gallery img {
+    aspect-ratio: 4 / 3;
+  }
+  .bonumark-public .following-media.is-gallery > :is(.following-media-link, .following-media-alt, video, audio),
+  .bonumark-public .following-media.is-gallery > :nth-child(1 of a:not([class])):nth-last-child(odd of a:not([class])) {
+    grid-column: 1 / -1;
+  }
+  .bonumark-public .following-media.is-gallery > :nth-child(1 of a:not([class])):nth-last-child(odd of a:not([class])) img {
+    aspect-ratio: auto;
+    max-height: 440px;
   }
 }
 
