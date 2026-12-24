@@ -1,18 +1,33 @@
 {
   "name": "Microblog Stream",
   "slug": "microblog-stream",
-  "version": "2.2.0",
+  "version": "3.0.2",
   "author": "Bonumark",
-  "description": "A dark, compact, orange-accented personal microblog theme with declarative Profile, Stream Card, and Home layouts, the classic status/count header, and Following and Conversation presentation for Bonumark Stream v0.8.8.",
+  "description": "First Light: a road at dawn, where the center line is the timeline. Original artwork, one font, no scripts, with declarative Profile, Stream Card, and Home layouts.",
   "screenshot": "assets/images/screenshot.png",
   "assets": {
     "css": [
       "assets/css/theme.css"
     ],
     "images": [
-      "assets/images/screenshot.png"
+      "assets/images/screenshot.png",
+      "assets/images/desktop-clouds.webp",
+      "assets/images/desktop-ridge.webp",
+      "assets/images/desktop-front.webp",
+      "assets/images/phone-clouds.webp",
+      "assets/images/phone-ridge.webp",
+      "assets/images/phone-front.webp",
+      "assets/images/small-clouds.webp",
+      "assets/images/small-ridge.webp",
+      "assets/images/small-front.webp",
+      "assets/images/night-desktop.webp",
+      "assets/images/night-phone.webp",
+      "assets/images/night-small.webp",
+      "assets/images/grain.webp"
     ],
-    "fonts": []
+    "fonts": [
+      "assets/fonts/overpass-400-900.woff2"
+    ]
   },
   "supports": {
     "profiles": true,
@@ -33,18 +48,6 @@
     "local_places": true
   },
   "settings": {
-    "show_status_chip": {
-      "type": "checkbox",
-      "label": "Show header status",
-      "description": "Display the optional header status indicator.",
-      "default": "1"
-    },
-    "status_label": {
-      "type": "text",
-      "label": "Header status label",
-      "description": "Short text shown inside the optional header status indicator.",
-      "default": "Live microblog"
-    },
     "show_post_count": {
       "type": "checkbox",
       "label": "Show post count",
@@ -56,12 +59,6 @@
       "label": "Show page updated date",
       "description": "Display the updated date under public page titles. Off by default.",
       "default": "0"
-    },
-    "menu_label": {
-      "type": "text",
-      "label": "Menu button label",
-      "description": "Text used for the public navigation toggle.",
-      "default": "Menu"
     }
   },
   "package": "external-code-free-theme",
