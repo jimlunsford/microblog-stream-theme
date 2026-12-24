@@ -932,6 +932,7 @@ body.bonumark-public:not(.context-home-stream-home) {
 .bonumark-public .following-card::before {
   top: var(--road-from, 13px);
   background-size: 6px var(--stripe, 108px);
+  clip-path: inset(calc(var(--face-top) + var(--face) + 9px - var(--road-from, 13px)) 0 0); /* clear road below the marker */
 }
 /* The road runs out after the last post */
 .bonumark-public .following-feed-item:last-child :is(.following-card:last-child, .stream-compose)::before {
