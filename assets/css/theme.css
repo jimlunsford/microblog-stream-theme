@@ -2696,7 +2696,7 @@ body.bonumark-public .stream-public-notice.is-error {
     --hero: 398px;
   }
 }
-@media (min-width: 901px) and (max-width: 1099px) {
+@media (min-width: 901px) and (max-width: 1023px) {
   body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(6) > a:not([href$="#create-account"])) {
     --hero: 398px;
   }
