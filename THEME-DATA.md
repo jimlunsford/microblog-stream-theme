@@ -7,12 +7,12 @@ Core prepares application data, validates theme composition, and renders all pub
 Allowed theme files:
 
 - `theme.json`
-- `README.md`, `THEME-DATA.md`, `LICENSE`, and the font's license text
+- `README.md`, `CHANGELOG.md`, `THEME-DATA.md`, the guide in `docs/`, `LICENSE`, and the font's license text
 - `layouts/*.json` files declared by `theme.json`
 - CSS files, if declared
 - PNG, JPEG, GIF, WebP, or ICO image files, if declared
 - WOFF or WOFF2 font files, if declared
-- a screenshot file
+- a screenshot file, and the README's screenshots in `docs/images/`
 
 Not allowed:
 
@@ -55,7 +55,7 @@ No PHP, JavaScript, HTML templates, SVG files, routes, forms, account data, or f
 
 Adds presentation for the core Following and Conversation template, including remote identities, disclosure controls, media, interaction states, deleted content, and errors. Adds containment for the core federated-comment wrapper. The remote reply form keeps the core Stream composer contract. Themes do not declare a new Following layout surface or an invented ActivityPub support flag.
 
-All existing layout JSON, settings, and capability declarations are preserved. The minimum core marker is narrowed to v0.7.2; v0.8.1 is the federation presentation target. Source and static validation was completed for v2.1.4; see README.md.
+All existing layout JSON, settings, and capability declarations are preserved. The minimum core marker is narrowed to v0.7.2; v0.8.1 is the federation presentation target. Source and static validation was completed for v2.1.4; see [CHANGELOG.md](CHANGELOG.md#v214-validation).
 
 No PHP, JavaScript, HTML templates, routes, forms, account data, or federation logic are included in the theme.
 
