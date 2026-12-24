@@ -44,18 +44,6 @@
     "local_places": true
   },
   "settings": {
-    "show_status_chip": {
-      "type": "checkbox",
-      "label": "Show header status",
-      "description": "Display the optional header status indicator.",
-      "default": "1"
-    },
-    "status_label": {
-      "type": "text",
-      "label": "Header status label",
-      "description": "Short text shown inside the optional header status indicator.",
-      "default": "Live microblog"
-    },
     "show_post_count": {
       "type": "checkbox",
       "label": "Show post count",
@@ -67,12 +55,6 @@
       "label": "Show page updated date",
       "description": "Display the updated date under public page titles. Off by default.",
       "default": "0"
-    },
-    "menu_label": {
-      "type": "text",
-      "label": "Menu button label",
-      "description": "Text used for the public navigation toggle.",
-      "default": "Menu"
     }
   },
   "package": "external-code-free-theme",
