@@ -354,7 +354,8 @@ body.bonumark-public *::after {
   grid-area: 2 / 1;
   position: relative;
   outline: 0;
-  padding: 26px 0 0;
+  --lead: 26px; /* from the scene to the first thing on the road */
+  padding: var(--lead) 0 0;
   background: linear-gradient(var(--asphalt), #10131a 45%, var(--night));
 }
 .bonumark-public .site-main > * {
@@ -391,6 +392,7 @@ body.bonumark-public *::after {
 .bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before,
 .bonumark-public .stream-compose::before,
 .bonumark-public .pagination-load-more::before,
+.bonumark-public :is(.account-notice, .stream-public-notices):has(~ :is(.account-overview-card, .stream-single-card))::after,
 .bonumark-public .site-main:has(.stream-feed) .stream-state-card::before {
   content: "";
   position: absolute;
@@ -1545,6 +1547,25 @@ body.bonumark-public.context-profile-page {
   width: min(100% - 2.5rem, var(--col));
   margin: 0 auto 14px;
 }
+/* A message above your photo pushes it down the road. The road starts again under the message, so the photo still
+   lands in a gap, and the message brings its own dash. */
+.bonumark-public .site-main:has(> :is(.account-notice, .stream-public-notices) ~ :is(.account-overview-card, .stream-single-card)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.bonumark-public .site-main:has(> :is(.account-notice, .stream-public-notices) ~ :is(.account-overview-card, .stream-single-card))::before {
+  grid-row: 2 / auto;
+  top: calc(var(--lead) * -1);
+}
+.bonumark-public :is(.account-notice, .stream-public-notices):has(~ :is(.account-overview-card, .stream-single-card))::after {
+  top: calc(var(--lead) * -1);
+  bottom: -27px;
+  opacity: 1;
+}
+.bonumark-public .stream-public-notices:has(~ .stream-single-card)::after {
+  left: calc(var(--line-x) - 3px);
+}
 
 /* Account */
 .bonumark-public .stream-state-card .meta {
@@ -2466,7 +2487,7 @@ body.bonumark-public .stream-public-notice.is-error {
     right: 0.38rem;
   }
   .bonumark-public .site-main {
-    padding-top: 14px;
+    --lead: 14px;
   }
   .bonumark-public .site-main::before {
     width: 5px;
@@ -2477,7 +2498,7 @@ body.bonumark-public .stream-public-notice.is-error {
     display: none;
   }
   /* One photo at the top of the page: the road starts clear of its ring */
-  .bonumark-public .site-main:has(> .stream-single-card)::before {
+  .bonumark-public .site-main:has(> :is(.account-overview-card, .stream-single-card))::before {
     clip-path: inset(84px -1px 0);
   }
   .bonumark-public .stream-feed .stream-card::before,
@@ -2485,6 +2506,7 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .site-main:has(.following-feed) .following-conversation-nav::before,
   .bonumark-public .stream-compose::before,
   .bonumark-public .pagination-load-more::before,
+  .bonumark-public .account-notice:has(~ .account-overview-card)::after,
   .bonumark-public .site-main:has(.stream-feed) .stream-state-card::before {
     left: calc(var(--gut) * -1 - 2.5px);
     width: 5px;
@@ -2628,6 +2650,9 @@ body.bonumark-public .stream-public-notice.is-error {
   body.bonumark-public .stream-public-notice {
     width: auto;
     margin-inline: 16px;
+  }
+  .bonumark-public .stream-public-notices::after {
+    display: none; /* it covers the road here */
   }
   .bonumark-public .stream-single-card .stream-card-content {
     font-size: 1.125rem;
