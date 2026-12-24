@@ -1,5 +1,5 @@
 /*
-Microblog Stream Theme v3.0.2 for Bonumark Stream: First Light
+Microblog Stream Theme v3.0.3 for Bonumark Stream: First Light
 Code-free presentation package.
 
 A road at dawn. The center line is the timeline. Original artwork, one font,
@@ -214,10 +214,13 @@ body.bonumark-public *::after {
     linear-gradient(transparent 326px, var(--asphalt) 0);
 }
 
+/* The name stands on the ridge. Letters end a quarter of their size above the foot of their box, so smaller ones
+   sit lower, behind the trees. --lift makes up the difference. */
 .bonumark-public .site-title {
+  --lift: 0px;
   z-index: -3;
   grid-area: 1 / 1;
-  margin: var(--sky) 24px 0 calc(50% - var(--col) / 2 - 6px);
+  margin: calc(var(--sky) - var(--lift)) 24px var(--lift) calc(50% - var(--col) / 2 - 6px);
   font-size: var(--name);
   font-weight: 800;
   line-height: 1;
@@ -235,6 +238,16 @@ body.bonumark-public *::after {
   .bonumark-public :is(.site-title, .profile-hero-body h1) {
     overflow-wrap: normal;
     text-fit: shrink consistent;
+  }
+  /* On Home, a name shrunk to fit keeps its feet at the same height: its box ends at the letters, not below them.
+     Chrome rounds that box to a whole pixel. The row's own height and the spare pixel on top absorb the rounding. */
+  .context-home-stream-home .site-header-inner {
+    grid-template-rows: minmax(calc(var(--sky) + var(--name)), auto) minmax(var(--road), auto);
+  }
+  .context-home-stream-home .site-title {
+    align-self: end;
+    margin-block: calc(var(--sky) - var(--lift) - 1px) calc(var(--name) / 4 + var(--lift));
+    text-box: trim-end cap alphabetic;
   }
   .bonumark-public .meta-chip-count {
     text-fit: shrink per-line-all; /* for 10,000 and up */
@@ -2920,6 +2933,13 @@ body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
   }
   .bonumark-public .following-actions > form {
     order: 2;
+  }
+}
+
+/* On a phone's Home, the letters end 22px above the foot of the sky, where the treetops just cross them */
+@media (max-width: 559px) {
+  .context-home-stream-home .site-title {
+    --lift: calc(22px - var(--name) / 4);
   }
 }
 

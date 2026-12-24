@@ -2,6 +2,27 @@
 
 Every version of Microblog Stream since 2.0.2, newest first. The entries since 3.0.0, and the one for 2.1.4, also say what was checked and what was not. "Unreleased" means the version was never published as a packaged release. The theme installs from this repository.
 
+## v3.0.3: The Name Clears the Trees
+
+December 24, 2026. Unreleased. Built for review; not a published release.
+
+- On a phone's Home, the site name stands on the ridge again, and only the treetops cross its feet, as on a computer. In v3.0.2 the trees covered the bottom of the letters. It was found on an iPhone, where the foot of the L in "Jim Lunsford" was gone.
+- Letters end a quarter of their size above the foot of their box, and the name was placed by its box, so smaller letters sat lower. Safari and Firefox start the name about 10% smaller on phones, which made it worst there. On the narrowest phones it happened in every browser. The name is now placed by its feet, at one height for every size.
+- On Home at any width, a long word that Chrome shrinks to fit no longer sinks into the trees as it gets smaller, and the scene stays put instead of sliding up behind it.
+- Nothing else moves. In Chrome, the header is 1 or 2 pixels shorter under a name that takes a second line.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
+
+### v3.0.3 Validation
+
+Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on saved copies of public pages:
+
+- Thirteen site names on Home, from two characters to 47, one of them a single word of 39 letters, drawn with and without the trees at 16 widths from 320 to 1440 pixels, in Chromium 159, Firefox 155, and WebKit 26.6. At the 12 phone widths, at least 95% of the letters in a name's last line show in every case in Firefox and WebKit, and in 154 of 156 in Chromium, where the least is 93%. In v3.0.2, more than 5% was covered in 138 cases of 156 in Firefox, 139 in WebKit, and 124 in Chromium.
+- The names, taglines, and counts from v3.0.2's check on Home, at 17 widths from 320 to 1920 pixels and a pixel density of 3, in all three browsers, and the inner pages and Profiles from that check in Chromium. Nothing is cut off, overlaps, or scrolls sideways.
+- Core's public page tour at 1440 and 390 pixels wide: 88 of 100 screens are the same as on v3.0.2. The other 12 are Home on a phone, where only the name moved.
+- The package installs and activates through Settings, Themes, Install Theme, both over v3.0.2 and on a site without the theme. Theme Health says Safe to activate.
+
+Not verified: this version on a real phone, an iPhone included, and live federation. Cores v0.8.1 and v0.7.2 were not run again.
+
 ## v3.0.2: Room for Four Digits
 
 December 24, 2026. Unreleased. Built for review; not a published release.
