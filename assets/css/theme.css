@@ -645,8 +645,39 @@ body.bonumark-public *::after {
 .bonumark-public .stream-meta-pill-icon {
   display: none;
 }
-.bonumark-public .stream-like-button[data-like-count="0"] .stream-like-text {
+/* "Like" says enough at zero. Cores before 0.8.2 say "0 likes" and hide the word, so there it stays. */
+.bonumark-public .stream-like-button[data-like-count="0"]:not(.has-like-error, :has(> .screen-reader-text)) .stream-like-text {
   display: none;
+}
+/* A like that failed says why on a plate above the row. The button keeps its count and its place. */
+.bonumark-public .stream-like-button.has-like-error {
+  position: relative;
+}
+.bonumark-public .stream-like-button.has-like-error .stream-like-text {
+  position: absolute;
+  z-index: 6;
+  left: 0.6rem;
+  bottom: calc(100% + 2px);
+  width: max-content;
+  max-width: min(26rem, calc(100vw - 72px));
+  padding: 0.75rem 1rem 0.6rem;
+  border-radius: 10px;
+  background: #23262d;
+  box-shadow:
+    inset 0 0 0 2px #e0705f,
+    0 22px 50px rgba(0, 0, 0, 0.55);
+  color: var(--paint-bright);
+  line-height: 1.4;
+  text-align: left;
+}
+.bonumark-public .stream-like-button.has-like-error:not([data-like-count="0"])::after {
+  content: attr(data-like-count);
+}
+.bonumark-public .stream-like-button.has-like-error:has(> .screen-reader-text)::after {
+  content: attr(data-like-count) " likes";
+}
+.bonumark-public .stream-like-button.has-like-error[data-like-count="1"]:has(> .screen-reader-text)::after {
+  content: attr(data-like-count) " like";
 }
 
 /* Load More is a work-zone sign: orange plate, black keyline */
@@ -1492,6 +1523,10 @@ body.bonumark-public.context-profile-page {
   padding: 0.85rem 0;
   border-bottom: 1px solid rgba(236, 230, 218, 0.12);
 }
+.bonumark-public .account-activity-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .bonumark-public .account-activity-item a {
   font-weight: 700;
 }
@@ -1580,7 +1615,7 @@ body.bonumark-public.context-profile-page {
   text-align: left;
   vertical-align: top;
 }
-.bonumark-public :is(.site-page-content, .stream-card-content, .stream-card-media) :is(video, audio) {
+.bonumark-public :is(.site-page-content, .stream-card-content, .stream-card-media, .profile-about-content) :is(video, audio) {
   display: block;
   width: 100%;
   border-radius: 10px;
@@ -2129,7 +2164,7 @@ body.bonumark-public .stream-card-location-copy :is(strong, span) {
 .bonumark-public .stream-card-location-copy span {
   color: var(--dust);
 }
-.bonumark-public :is(.stream-card-content, .comment-federated-content) pre {
+.bonumark-public :is(.site-page-content, .stream-card-content, .profile-about-content, .comment-federated-content) pre {
   overflow-x: auto;
   padding: 1rem 1.1rem;
   border-radius: 10px;
@@ -2622,7 +2657,6 @@ body.bonumark-public .stream-public-notice.is-error {
   }
   .bonumark-public .site-nav-list {
     max-width: none;
-    justify-content: flex-end;
     justify-content: safe flex-end;
     gap: 0.4rem;
   }
