@@ -42,18 +42,22 @@ microblog-stream-theme/
     css/
       theme.css
     fonts/
-      overpass.woff2        the one font: every weight, Latin characters
-      OFL-Overpass.txt      its license
+      overpass-400-900.woff2  the one font: regular to black, Latin characters
+      OFL-Overpass.txt        its license
     images/
       desktop-clouds.webp   the scene on computers: sky,
       desktop-ridge.webp      ridges,
       desktop-front.webp      road and trees
-      phone-clouds.webp     the same scene for phones and tablets
+      phone-clouds.webp     the same scene for tablets, and phones on their side
       phone-ridge.webp
       phone-front.webp
-      night-desktop.webp    the end of the page on computers
-      night-phone.webp      the end of the page on phones and tablets
-      grain.png             the grain over the whole page
+      small-clouds.webp     the same scene, cut to the width of a phone held upright
+      small-ridge.webp
+      small-front.webp
+      night-desktop.webp    the end of the page on computers,
+      night-phone.webp        on tablets, and phones on their side,
+      night-small.webp        and on phones held upright
+      grain.webp            the grain over the whole page
       screenshot.png        the picture on the Admin's Themes page
 ```
 
@@ -185,7 +189,7 @@ If theme ZIP installation is unavailable on an intentionally locked installation
 | --- | --- |
 | `theme.json`, `README.md`, `THEME-DATA.md`, `LICENSE`, `layouts/` | `_bonumark_stream/themes/microblog-stream/` |
 | `assets/css/theme.css` | `assets/themes/microblog-stream/assets/css/theme.css` |
-| `assets/fonts/overpass.woff2` | `assets/themes/microblog-stream/assets/fonts/overpass.woff2` |
+| `assets/fonts/overpass-400-900.woff2` | `assets/themes/microblog-stream/assets/fonts/overpass-400-900.woff2` |
 | every file in `assets/images/` | `assets/themes/microblog-stream/assets/images/` |
 
 Install Theme copies the declared files, `README.md`, and `LICENSE`, so `THEME-DATA.md` and `assets/fonts/OFL-Overpass.txt` stay in the package. The font file carries its own copyright notice and license link.

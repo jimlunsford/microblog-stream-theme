@@ -23,8 +23,8 @@ Sections:
 */
 @font-face {
   font-family: "Overpass";
-  src: url("../fonts/overpass.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("../fonts/overpass-400-900.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: swap;
 }
 
@@ -150,7 +150,7 @@ body.bonumark-public *::after {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: url("../images/grain.png");
+  background: url("../images/grain.webp");
 }
 
 /* ---------- The scene ---------- */
@@ -189,9 +189,12 @@ body.bonumark-public *::after {
   z-index: -2;
   background: url("../images/desktop-ridge.webp") 50% 0 / 3200px 500px no-repeat;
 }
+/* Flat ground until the picture arrives, so the page opens on a horizon */
 .bonumark-public .site-header-inner::after {
   z-index: -1;
-  background: url("../images/desktop-front.webp") 50% 0 / 3200px 500px no-repeat;
+  background:
+    url("../images/desktop-front.webp") 50% 0 / 3200px 500px no-repeat,
+    linear-gradient(transparent 326px, var(--asphalt) 0);
 }
 
 .bonumark-public .site-title {
@@ -2407,7 +2410,9 @@ body.bonumark-public .stream-public-notice.is-error {
     background: url("../images/phone-ridge.webp") 0 0 / 900px 330px no-repeat;
   }
   .bonumark-public .site-header-inner::after {
-    background: url("../images/phone-front.webp") 0 0 / 900px 330px no-repeat;
+    background:
+      url("../images/phone-front.webp") 0 0 / 900px 330px no-repeat,
+      linear-gradient(transparent 228px, var(--asphalt) 0);
   }
   .bonumark-public .site-title {
     left: 18px;
@@ -2766,6 +2771,27 @@ body.bonumark-public .stream-public-notice.is-error {
   }
   .bonumark-public .site-info a {
     display: inline;
+  }
+}
+
+/* Phones upright: the same artwork, cut to their width */
+@media (max-width: 480px) {
+  .bonumark-public .site-header-inner::before {
+    background: url("../images/small-clouds.webp") 0 0 / 480px 142px no-repeat;
+  }
+  .bonumark-public .site-branding::before {
+    background: url("../images/small-ridge.webp") 0 160px / 480px 74px no-repeat;
+  }
+  .bonumark-public .site-header-inner::after {
+    background:
+      url("../images/small-front.webp") 0 152px / 480px 178px no-repeat,
+      linear-gradient(transparent 228px, var(--asphalt) 0);
+  }
+  .bonumark-public .site-footer {
+    background:
+      linear-gradient(#06080e, #06080e) 0 100% / 100% 112px no-repeat,
+      url("../images/night-small.webp") 0 calc(100% - 110px) / 480px 300px no-repeat,
+      var(--night);
   }
 }
 

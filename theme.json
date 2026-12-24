@@ -17,12 +17,16 @@
       "assets/images/phone-clouds.webp",
       "assets/images/phone-ridge.webp",
       "assets/images/phone-front.webp",
+      "assets/images/small-clouds.webp",
+      "assets/images/small-ridge.webp",
+      "assets/images/small-front.webp",
       "assets/images/night-desktop.webp",
       "assets/images/night-phone.webp",
-      "assets/images/grain.png"
+      "assets/images/night-small.webp",
+      "assets/images/grain.webp"
     ],
     "fonts": [
-      "assets/fonts/overpass.woff2"
+      "assets/fonts/overpass-400-900.woff2"
     ]
   },
   "supports": {
