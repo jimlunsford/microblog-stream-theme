@@ -70,6 +70,9 @@ body.bonumark-public *::after {
   font: inherit;
   color: inherit;
 }
+.bonumark-public ::placeholder {
+  color: rgba(236, 230, 218, 0.55); /* the browser's own gray falls just short of 4.5 to 1 */
+}
 .bonumark-public a {
   color: var(--ember-text);
   text-underline-offset: 0.2em;
@@ -1862,7 +1865,7 @@ body.bonumark-public.context-profile-page {
   line-height: 32px;
   color: var(--ink);
 }
-.bonumark-public .stream-compose-textarea::placeholder {
+.bonumark-public .stream-compose-inner ::placeholder {
   color: rgba(31, 26, 20, 0.7);
 }
 .bonumark-public .stream-compose-footer {
