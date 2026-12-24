@@ -84,6 +84,10 @@ body.bonumark-public *::after {
   outline-offset: 3px;
   border-radius: 4px;
 }
+.bonumark-public :is(video, audio):focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
 .bonumark-public .eyebrow {
   display: none;
 }
@@ -201,6 +205,13 @@ body.bonumark-public *::after {
 .bonumark-public .site-title a {
   color: var(--paint-bright);
   text-decoration: none;
+}
+/* Reached by keyboard, the name comes out from behind the trees, and the nav steps back */
+.bonumark-public .site-title:has(a:focus-visible) {
+  z-index: 3;
+}
+.bonumark-public .stream-site-shell:has(.site-title a:focus-visible) .stream-site-nav::before {
+  display: none;
 }
 .bonumark-public .site-tagline {
   position: absolute;
@@ -320,6 +331,9 @@ body.bonumark-public *::after {
 }
 .bonumark-public .site-nav-list a:hover {
   color: #fff;
+}
+.bonumark-public .site-nav-list a:focus-visible {
+  outline-offset: -4px; /* the row sits at the window's edge */
 }
 .bonumark-public .site-nav-list a[aria-current="page"]::after {
   content: "";
@@ -498,6 +512,19 @@ body.bonumark-public *::after {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+/* Your name is there for screen readers. Reached by keyboard, it takes the date's place. */
+.bonumark-public .stream-card-author:not(.following-actor):focus-visible {
+  z-index: 3;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  color: var(--paint-bright);
+  white-space: nowrap;
+}
+.bonumark-public .stream-card-headerline:has(.stream-card-author:not(.following-actor):focus-visible) .stream-card-datetime {
+  opacity: 0;
 }
 .bonumark-public .stream-card-datetime {
   color: var(--dust);
@@ -1887,6 +1914,12 @@ body.bonumark-public.context-profile-page {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Amber is lost on paper, so keyboard focus is drawn in ink */
+.bonumark-public .stream-compose-inner :is(button, input, select, summary, .stream-compose-advanced textarea):not(.stream-compose-more-item, .local-places-create-modal *):focus-visible,
+.bonumark-public .stream-compose-tool:has(> .stream-compose-file:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
 .bonumark-public .stream-compose-file {
   position: absolute;
   opacity: 0;
@@ -2122,6 +2155,9 @@ body.bonumark-public .stream-pinned-feed {
 }
 .bonumark-public .stream-media-gallery {
   gap: 8px;
+}
+.bonumark-public .stream-media-gallery:has(:focus-visible) {
+  overflow: visible; /* or it clips the ring */
 }
 .bonumark-public .stream-media-gallery-item {
   border-radius: 10px;
@@ -2364,6 +2400,9 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .site-nav-list a {
     min-height: 52px;
     padding-inline: 0.7rem;
+  }
+  .bonumark-public .site-nav-list a:focus-visible {
+    outline-offset: -2px;
   }
   .bonumark-public .site-nav-list a[aria-current="page"]::after {
     left: 0.7rem;
