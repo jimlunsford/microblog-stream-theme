@@ -834,6 +834,7 @@ body.bonumark-public:not(.context-home-stream-home) {
   padding: 0 0 90px;
 }
 .bonumark-public .stream-comments {
+  scroll-margin-top: 70px; /* like a post, it lands clear of the bar */
   padding: 26px 0 0;
   border-top: 2px solid var(--keyline);
 }
