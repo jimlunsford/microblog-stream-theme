@@ -1,14 +1,28 @@
 # Microblog Stream Theme
 
-Version: 2.2.0  
-Compatibility targets: Bonumark Stream 0.8.7 and 0.8.8  
-Validation status: v2.2.0 is an unreleased build for review; acceptance is recorded with the release decision.
+Version: 3.0.0  
+Compatibility target: Bonumark Stream 0.8.11, with a minimum core version of 0.7.2  
+Validation status: v3.0.0 is an unreleased build for review; acceptance is recorded with the release decision.
 
-Microblog Stream is a personal Bonumark Stream presentation theme. It preserves the compact orange-accent microblog identity while using Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
+Microblog Stream is a personal Bonumark Stream presentation theme. Its design is called First Light: the page is a road at dawn, and the road's center line is the timeline. The theme uses Bonumark Stream Theme Architecture 2.0 to control safe composition on Profile, Stream Card, and Home.
 
-## Important compatibility note
+## What It Looks Like
 
-Since v2.1.4, the theme package sets its minimum core version to v0.7.2 and adds presentation for the federation surfaces supplied by v0.8.1. The earlier broad v0.5.120+ compatibility claim is narrowed to the supplied core baselines. Following and Conversation only become available when the core supplies those features. It builds on the v2.1.0 Declarative Layout Schema 1 migration. Profile, Stream Card, and Home use validated JSON composition. Site Header intentionally remains on the legacy core composition so the theme can preserve its Live microblog status chip and published-post count.
+- **The scene.** Pages open on a sunrise over pine ridges, with the site name standing behind the trees. On a Profile, the cover photo is the scene.
+- **The timeline.** Posts sit along the center line. The newest one carries the profile photo, older ones get amber reflectors, and a pinned one gets an orange diamond. On wide screens the dates move to the other lane.
+- **The signs.** The post count is a green highway sign at the roadside. Featured projects on a Profile are highway signs too. A preview puts up an orange sign that says Preview.
+- **Other people.** On Following and in a Conversation, each post carries its author's photo on the line, or their initial.
+- **The composer.** It is a journal page, with ruled paper and ink. Only the owner sees it.
+- **The end of the page.** The road runs out into the night, with one lit window.
+- **The type.** One font, Overpass, inspired by the lettering on American highway signs.
+
+The sun comes up once when Home opens. After that, the scene moves only as you scroll. With reduced motion on, nothing moves.
+
+## Important Compatibility Note
+
+The minimum core version is v0.7.2, set in v2.1.4 when the earlier broad v0.5.120+ claim was narrowed to cores the theme was checked against. Following and Conversation appear only where the core supplies them: v0.7.2 has neither, and v0.8.1 shows them to the signed-in owner once ActivityPub is on.
+
+Profile, Stream Card, and Home use validated JSON composition. Site Header intentionally remains on the legacy core composition, because only that header follows the Show post count setting and carries the word Preview on a preview.
 
 Older Microblog Stream theme packages that included PHP templates or JavaScript will not install on Bonumark Stream v0.4.x because themes are now code-free presentation packages.
 
@@ -19,16 +33,33 @@ microblog-stream-theme/
   theme.json
   README.md
   THEME-DATA.md
+  LICENSE
   layouts/
+    home.json
     profile.json
     stream-card.json
-    home.json
   assets/
-    css/theme.css
-    images/screenshot.png
+    css/
+      theme.css
+    fonts/
+      overpass.woff2        the one font: every weight, Latin characters
+      OFL-Overpass.txt      its license
+    images/
+      desktop-clouds.webp   the scene on computers: sky,
+      desktop-ridge.webp      ridges,
+      desktop-front.webp      road and trees
+      phone-clouds.webp     the same scene for phones and tablets
+      phone-ridge.webp
+      phone-front.webp
+      night-desktop.webp    the end of the page on computers
+      night-phone.webp      the end of the page on phones and tablets
+      grain.png             the grain over the whole page
+      screenshot.png        the picture on the Admin's Themes page
 ```
 
-## Theme boundary
+The scene and the night are original artwork. `theme.json` declares every image and font the page loads.
+
+## Theme Boundary
 
 Bonumark Stream core owns rendering, routing, permissions, publishing, comments, profiles, media, feeds, import/export, upgrades, and all application behavior.
 
@@ -39,16 +70,46 @@ This theme provides presentation only:
 - validated Layout Schema 1 JSON composition
 - CSS
 - images
+- one font
 - screenshot
 
-It does not include PHP, JavaScript, HTML templates, routes, database logic, or helper files.
+It does not include PHP, JavaScript, HTML templates, SVG files, routes, database logic, or helper files.
 
-## Updating the design
+## Updating the Design
 
-Edit `layouts/*.json` to change the composition of the declared Profile, Stream Card, and Home surfaces. Edit `assets/css/theme.css` to change colors, typography, spacing, cards, header styling, media display, comments, profiles, and other visual presentation.
+Edit `layouts/*.json` to change the composition of the declared Profile, Stream Card, and Home surfaces. Edit `assets/css/theme.css` to change colors, typography, spacing, the scene, the timeline, the signs, media display, comments, profiles, and other visual presentation. The palette and the main measures are custom properties at the top of the file.
+
+Declare every image and font the page loads in `theme.json`, or Install Theme leaves it out. Give a changed picture or font a new file name: the stylesheet loads those files itself, so a browser that has the old one keeps it.
 
 Do not add PHP, JavaScript, arbitrary HTML, templates, expressions, routes, or application logic. Bonumark Stream validates the declared layouts and continues to own all component markup and behavior.
 
+## v3.0.0: First Light
+
+Unreleased. Built for review; not a published release.
+
+- A new design, First Light, replaces the compact dark cards; What It Looks Like describes it. The stylesheet is new, and it is about 2,900 lines instead of about 5,400.
+- The theme ships its own font and artwork for the first time: Overpass and nine pictures. Nothing loads from another site.
+- Following and Conversation run along the same road as Home. Each post shows its author's name, handle, and date, with their photo or initial on the line. Content warnings open and close, and deleted posts go dark. One photo or several always show whole, and a photo that fails to load shows its description. Audio and video links, active Like and Boost, delivery errors, and empty pages have their own styles.
+- Replies from other sites in a post's comments keep long names, addresses, and code inside the column.
+- Profile Details sets each number apart from its label. A Profile without a cover photo keeps its name and photo, and a person without a photo gets their initial.
+- A preview shows an orange Preview sign where the post count stands.
+- A long row of links gets room. With seven or more, inner pages have a taller sky on computers, so the links and the site name do not meet. On phones, a row that scrolls fades at its edge, and an arrow points the way until the last link.
+- Removes three settings that do nothing in this design: Show header status, Header status label, and Menu button label. Show post count and Show page updated date stay.
+- Every control shows keyboard focus, in amber on the road and in ink on the journal page.
+- Every fix listed under v2.2.0 still holds. The pinned post's orange border is now its orange diamond.
+- No layout, slug, or capability changed, and the minimum core version stays v0.7.2. CSS, images, one font, and metadata only; the theme still contains no code.
+
+## v3.0.0 Validation
+
+Run on disposable sites with core v0.8.11 (`f397869`), v0.8.1, and v0.7.2, on PHP 8.3 and MariaDB 10.11:
+
+- The package installs and activates through Settings, Themes, Install Theme on a new v0.8.11 site. Theme Health says Safe to activate on all three cores, with no errors and no warnings.
+- Core's public page tour, plus long names and handles, several photos, content warnings, deleted posts, delivery errors, empty pages, long addresses and code, and replies from other sites, on v0.8.11 at 1440, 1280, 1024, 834, 390, and 360 pixels wide. No text is cut off at either edge, and no page scrolls sideways.
+- Text contrast is at least 4.5:1, or 3:1 for large text, at 1440 and 390 pixels wide. Every control the tour reaches shows keyboard focus. With reduced motion on, no animation or transition runs.
+- Chromium 159 for all of the above. Firefox 162 and WebKitGTK 2.52 for Home, a post, Profile, Following, Conversation, and the composer, at 1440 and 390 pixels wide.
+- Home, a post, Profile, a Page, the Account page, the composer, and a preview on v0.8.1 and v0.7.2, and Following and Conversation on v0.8.1, at 1440 and 390 pixels wide.
+
+Not verified: Safari, Playwright's own Firefox and WebKit builds, real phones, Apache and Nginx, and live federation. Posts from other sites were seeded, not received.
 
 ## v2.2.0: Bonumark Stream v0.8.8 Pass
 
@@ -98,7 +159,7 @@ Adds presentation for the Following and Conversation views that Bonumark Stream 
 
 All pre-existing CSS rules are retained. New rules are scoped to Following/Conversation or comments containing the core federated-content wrapper. Core retains routing, sanitization, visibility, permissions, actions, media links, and form submission.
 
-## v2.1.4 validation
+## v2.1.4 Validation
 
 Completed locally against the supplied v0.7.2 and v0.8.1 source packages:
 
@@ -109,7 +170,7 @@ Completed locally against the supplied v0.7.2 and v0.8.1 source packages:
 
 These are source and static cascade checks, not browser layout measurements. The cloud browser rejected the local fixture URL under its security policy. PHP was unavailable locally, so the native installer and Theme Health were not executed. Live federation delivery was not tested.
 
-## Installation and rollback
+## Installation and Rollback
 
 This ZIP preserves the prior single-folder theme format. The Admin theme uploader recognizes it and splits private metadata/layouts from declared public assets. Use the theme uploader, not the core software upgrader. If this slug already exists, use the uploader's theme-update option.
 
@@ -117,9 +178,12 @@ If theme ZIP installation is unavailable on an intentionally locked installation
 
 | ZIP content under `microblog-stream-theme/` | Site destination |
 | --- | --- |
-| `theme.json`, `README.md`, `THEME-DATA.md`, `layouts/` | `_bonumark_stream/themes/microblog-stream/` |
+| `theme.json`, `README.md`, `THEME-DATA.md`, `LICENSE`, `layouts/` | `_bonumark_stream/themes/microblog-stream/` |
 | `assets/css/theme.css` | `assets/themes/microblog-stream/assets/css/theme.css` |
-| `assets/images/screenshot.png` | `assets/themes/microblog-stream/assets/images/screenshot.png` |
+| `assets/fonts/overpass.woff2` | `assets/themes/microblog-stream/assets/fonts/overpass.woff2` |
+| every file in `assets/images/` | `assets/themes/microblog-stream/assets/images/` |
+
+Install Theme copies the declared files, `README.md`, and `LICENSE`, so `THEME-DATA.md` and `assets/fonts/OFL-Overpass.txt` stay in the package. The font file carries its own copyright notice and license link.
 
 Do not blindly unzip this single-folder package over the website root. Update both theme locations together, preserve the site's ownership model, and run Theme Health before activation. Only declared public assets belong in the public directory.
 
@@ -298,3 +362,5 @@ Kept the stronger avatar treatment while reducing the orange card wash, border i
 Copyright (C) 2026 Jim Lunsford. A [Phoenix 2:33 LLC](https://phoenix233.com) Project.
 
 Microblog Stream Theme is licensed under the **GNU Affero General Public License version 3 or later** (`AGPL-3.0-or-later`). See [LICENSE](LICENSE) for the complete license text.
+
+The font, Overpass, has its own license. Copyright 2021 [The Overpass Project Authors](https://github.com/RedHatOfficial/Overpass), licensed under the **SIL Open Font License, Version 1.1**. See [assets/fonts/OFL-Overpass.txt](assets/fonts/OFL-Overpass.txt). The theme ships it as one variable WOFF2 file, cut down to Latin characters.
