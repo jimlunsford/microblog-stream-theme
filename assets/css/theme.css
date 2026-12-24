@@ -1164,6 +1164,23 @@ body.bonumark-public.context-profile-page {
   align-items: start;
   margin-top: -196px;
 }
+/* No cover to lean on: the name starts below the nav instead of above the page */
+.context-profile-page [data-bms-layout-group="microblog-profile-hero"]:first-child {
+  margin-top: 124px;
+}
+.context-profile-page .profile-empty-panel {
+  width: min(100% - 2.5rem, 960px);
+  margin: 0 auto;
+  padding: 124px 0 90px;
+}
+.context-profile-page .profile-empty-panel h1 {
+  margin: 0 0 0.7rem;
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--paint-bright);
+}
 .context-profile-page .profile-hero-avatar img {
   display: block;
   width: 148px;
@@ -2543,6 +2560,12 @@ body.bonumark-public .stream-public-notice.is-error {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;
     margin-top: -156px;
+  }
+  .context-profile-page [data-bms-layout-group="microblog-profile-hero"]:first-child {
+    margin-top: 92px;
+  }
+  .context-profile-page .profile-empty-panel {
+    padding-top: 92px;
   }
   .context-profile-page .profile-hero-avatar img,
   .bonumark-public.context-profile-page .profile-hero-avatar .stream-author-initials {
