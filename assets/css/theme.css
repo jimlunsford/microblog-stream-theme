@@ -1876,7 +1876,7 @@ body.bonumark-public.context-profile-page {
     inset 0 0 0 3px var(--plate),
     inset 0 0 0 5px var(--amber);
 }
-.bonumark-public .account-form button:disabled {
+.bonumark-public :is(.account-form, .local-places-create-actions) button:disabled {
   opacity: 0.4;
   cursor: default;
 }
@@ -2311,7 +2311,7 @@ body.bonumark-public .stream-inline-edit-actions {
   gap: 0.6rem;
   margin-left: auto;
 }
-body.bonumark-public .stream-inline-edit-actions button {
+body.bonumark-public :is(.stream-inline-edit-actions, .local-places-create-actions) button {
   min-height: 48px;
   padding: 3px 1.2rem 0;
   border: 0;
@@ -2324,7 +2324,8 @@ body.bonumark-public .stream-inline-edit-actions button {
     inset 0 0 0 3px var(--plate),
     inset 0 0 0 5px var(--keyline);
 }
-body.bonumark-public .stream-inline-edit-actions .stream-inline-edit-save {
+body.bonumark-public .stream-inline-edit-actions .stream-inline-edit-save,
+body.bonumark-public .local-places-create-actions .primary-button {
   background: var(--ember);
   color: #171006;
   box-shadow:
