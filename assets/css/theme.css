@@ -42,7 +42,12 @@ body.bonumark-public {
   --col: 660px; /* reading column */
   --gut: 54px; /* center line to text */
   --lane: 825px; /* center line to edge line */
-  --hero: 500px;
+  --name: 116px; /* the site name */
+  --sky: 146px; /* above the name */
+  --road: 238px; /* from the foot of the name to the end of the artwork */
+  --scene: 500px; /* the artwork */
+  --hero: calc(var(--sky) + var(--name) + var(--road)); /* the header, with a name on one line */
+  --sky-top: #0a0e19;
   --night: #0b101b;
   --line-x: calc(50% - var(--col) / 2 - var(--gut));
   --sun-x: calc(50% + 416px);
@@ -154,36 +159,48 @@ body.bonumark-public *::after {
 }
 
 /* ---------- The scene ---------- */
-/* Back to front: sky, clouds and sun, the name, ridges, then road and trees. */
+/* Back to front: sky, clouds, the sun, the name, ridges, then road and trees.
+   The name stands on the tree line, and the scene hangs from its last line. A name too long for one line takes
+   another, and the sky gets taller to hold it. A long tagline runs on down the road. */
 .bonumark-public .site-header-inner {
   grid-area: 1 / 1;
   position: relative;
   isolation: isolate;
-  height: var(--hero);
+  display: grid;
+  grid-template: auto minmax(var(--road), auto) / minmax(0, 1fr);
   overflow: hidden;
-  background:
-    radial-gradient(780px 330px at var(--sun-x) 286px, rgba(255, 196, 120, 0.95) 0, rgba(255, 150, 60, 0.72) 12%, rgba(249, 115, 22, 0.46) 26%, rgba(170, 64, 30, 0.24) 50%, transparent 78%),
-    linear-gradient(#0a0e19 0, #101a2e 130px, #1e1f38 250px, #4a2630 340px, #8c3b22 420px, #c05a1f 500px);
+  background: var(--sky-top);
+}
+.bonumark-public :is(.site-branding, .site-title-group) {
+  display: contents;
 }
 .bonumark-public .site-header-inner::before,
 .bonumark-public .site-header-inner::after,
 .bonumark-public .site-branding::before,
+.bonumark-public .site-branding::after,
 .bonumark-public .site-title-group::before {
   content: "";
   position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: auto 0 calc(var(--road) * -1);
+  height: var(--scene);
   pointer-events: none;
+}
+.bonumark-public .site-branding::after {
+  z-index: -6;
+  background:
+    radial-gradient(780px 330px at var(--sun-x) 286px, rgba(255, 196, 120, 0.95) 0, rgba(255, 150, 60, 0.72) 12%, rgba(249, 115, 22, 0.46) 26%, rgba(170, 64, 30, 0.24) 50%, transparent 78%),
+    linear-gradient(#0a0e19 0, #101a2e 130px, #1e1f38 250px, #4a2630 340px, #8c3b22 420px, #c05a1f 500px);
 }
 .bonumark-public .site-header-inner::before {
   z-index: -5;
+  grid-area: auto;
+  inset: calc(var(--hero) - var(--scene)) 0 auto;
   background: url("../images/desktop-clouds.webp") 50% 0 / 3200px 500px no-repeat;
 }
 .bonumark-public .site-title-group::before {
   z-index: -4;
   background: radial-gradient(circle at var(--sun-x) 278px, #fff1cf 0, #ffe0a0 26px, #ffbd62 33px, rgba(255, 160, 70, 0.55) 40px, rgba(255, 140, 50, 0) 120px);
-}
-.bonumark-public .site-title {
-  z-index: -3;
 }
 .bonumark-public .site-branding::before {
   z-index: -2;
@@ -198,15 +215,28 @@ body.bonumark-public *::after {
 }
 
 .bonumark-public .site-title {
-  position: absolute;
-  margin: 0;
-  left: calc(50% - var(--col) / 2 - 6px);
-  top: 146px;
-  font-size: 116px;
+  z-index: -3;
+  grid-area: 1 / 1;
+  margin: var(--sky) 24px 0 calc(50% - var(--col) / 2 - 6px);
+  font-size: var(--name);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
-  white-space: nowrap;
+}
+/* Names wrap whole, and a word wider than the line shrinks to fit it. A browser that cannot do that yet starts
+   smaller on phones, where words run out of room first. */
+.bonumark-public :is(.site-title, .profile-hero-body h1) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@supports (text-fit: shrink) {
+  .bonumark-public :is(.site-title, .profile-hero-body h1) {
+    overflow-wrap: normal;
+    text-fit: shrink consistent;
+  }
+  .bonumark-public .meta-chip-count {
+    text-fit: shrink per-line-all; /* five digits still fit the sign */
+  }
 }
 .bonumark-public .site-title a {
   color: var(--paint-bright);
@@ -220,23 +250,51 @@ body.bonumark-public *::after {
   display: none;
 }
 .bonumark-public .site-tagline {
-  position: absolute;
-  margin: 0;
+  position: relative;
   z-index: 3;
-  left: calc(50% - var(--col) / 2);
-  bottom: 26px;
-  width: 480px;
+  grid-area: 2 / 1;
+  align-self: end;
+  --clear: 110px; /* from the foot of the name to the top of a long tagline */
+  --foot: 26px;
+  margin: var(--clear) 24px var(--foot) calc(50% - var(--col) / 2);
+  max-width: 480px;
   font-size: 1.3rem;
   font-weight: 500;
   line-height: 1.35;
   color: var(--paint);
+  text-shadow: 0 0 3px #16120f, 0 0 6px #16120f, 0 0 10px #16120f; /* the road's lines stop short of the letters */
   text-wrap: balance;
+}
+/* Past the end of the artwork, a long tagline keeps the road and its lines going */
+.bonumark-public .site-title-group::after {
+  content: "";
+  position: absolute;
+  z-index: -6;
+  grid-area: 2 / 1 / 3 / 2;
+  inset: var(--road) 0 0;
+  background: var(--asphalt);
+}
+.bonumark-public .site-tagline::before,
+.bonumark-public .site-tagline::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--road) - var(--clear));
+  bottom: calc(var(--foot) * -1);
+  left: calc(var(--gut) * -1 - 3px);
+  width: 6px;
+  background: repeating-linear-gradient(transparent 0 62px, var(--amber) 62px 108px);
+}
+.bonumark-public .site-tagline::after {
+  left: calc(var(--lane) - var(--gut) - 2px);
+  width: 4px;
+  background: rgba(233, 228, 218, 0.17);
 }
 
 /* The post count is a road sign. In a preview, its place goes to a work-zone sign. */
 .bonumark-public .site-meta-chips {
   position: absolute;
   z-index: 2;
+  grid-area: 2 / 1 / 3 / 2;
   inset: 0;
   pointer-events: none;
 }
@@ -248,9 +306,9 @@ body.bonumark-public *::after {
   display: block;
   position: absolute;
   left: min(calc(50% + 506px), calc(100% - 116px));
-  top: 336px;
+  top: calc(336px - var(--scene) + var(--road));
   width: 92px;
-  padding: 9px 6px 7px;
+  padding: 9px 8px 7px;
   text-align: center;
   word-spacing: 100vw;
   font-size: 15px;
@@ -787,30 +845,14 @@ body.bonumark-public *::after {
 
 /* ---------- Inner pages: same road, shorter scene ---------- */
 body.bonumark-public:not(.context-home-stream-home) {
-  --hero: 354px;
-  --lift: calc(var(--hero) - 500px);
+  --name: 68px;
+  --sky: 69px; /* under the links, so no name can run into them */
+  --road: 261px;
   --nav-from: 0px;
   --nav-to: 40px;
 }
-.bonumark-public:not(.context-home-stream-home) .site-header-inner {
-  background-position: 0 var(--lift);
-  background-size: 100% 500px;
-}
-.bonumark-public:not(.context-home-stream-home) .site-header-inner::before,
-.bonumark-public:not(.context-home-stream-home) .site-header-inner::after,
-.bonumark-public:not(.context-home-stream-home) .site-branding::before,
-.bonumark-public:not(.context-home-stream-home) .site-title-group::before {
-  top: var(--lift);
-}
-.bonumark-public:not(.context-home-stream-home) .site-title {
-  top: calc(var(--hero) - 329px);
-  font-size: 68px;
-}
 .bonumark-public:not(.context-home-stream-home) .site-tagline {
   display: none;
-}
-.bonumark-public:not(.context-home-stream-home) :is(.meta-chip-count, .meta-chip-status) {
-  top: calc(336px + var(--lift));
 }
 
 /* A post on its own page: the type opens up */
@@ -1172,12 +1214,11 @@ body.bonumark-public:not(.context-home-stream-home) {
 
 /* ---------- Profile: the cover photo is the scene ---------- */
 body.bonumark-public.context-profile-page {
-  --hero: 0px;
   --nav-from: 30px;
   --nav-to: 130px;
 }
 .context-profile-page .site-header-inner {
-  visibility: hidden;
+  display: none;
 }
 .context-profile-page .site-main {
   padding: 0;
@@ -2389,13 +2430,17 @@ body.bonumark-public .stream-public-notice.is-error {
   body.bonumark-public {
     --nav-from: 24px;
     --nav-to: 100px;
-    --hero: 330px;
+    --name: min(15.9vw, 76px);
+    --sky: calc(191px - var(--name));
+    --road: 139px;
+    --scene: 330px;
+    --sky-top: #090d17;
     --body: 1.0625rem;
     --gut: 28px;
     --line-x: 22px;
     --sun-x: 290px;
   }
-  .bonumark-public .site-header-inner {
+  .bonumark-public .site-branding::after {
     background:
       radial-gradient(330px 190px at 290px 206px, rgba(255, 196, 120, 0.95) 0, rgba(255, 150, 60, 0.72) 12%, rgba(249, 115, 22, 0.46) 26%, rgba(170, 64, 30, 0.24) 50%, transparent 78%),
       linear-gradient(#090d17 0, #0f1728 96px, #1c1d33 170px, #4a2630 230px, #8c3b22 276px, #c05a1f 330px);
@@ -2415,15 +2460,12 @@ body.bonumark-public .stream-public-notice.is-error {
       linear-gradient(transparent 228px, var(--asphalt) 0);
   }
   .bonumark-public .site-title {
-    left: 18px;
-    top: calc(191px - min(15.9vw, 76px));
-    font-size: min(15.9vw, 76px);
+    margin-inline: 18px 10px;
   }
   .bonumark-public .site-tagline {
-    left: calc(var(--line-x) + var(--gut));
-    right: 96px;
-    bottom: 14px;
-    width: auto;
+    --clear: 36px;
+    --foot: 14px;
+    margin-inline: calc(var(--line-x) + var(--gut)) 96px;
     max-width: 250px;
     font-size: 1.0625rem;
     line-height: 1.3;
@@ -2432,9 +2474,9 @@ body.bonumark-public .stream-public-notice.is-error {
   .bonumark-public .is-preview-mode .meta-chip-status {
     left: auto;
     right: 22px;
-    top: 222px;
+    top: calc(222px - var(--scene) + var(--road));
     width: 66px;
-    padding: 6px 4px 5px;
+    padding: 6px 6px 5px;
     font-size: 12px;
     border-radius: 7px;
     box-shadow:
@@ -2608,20 +2650,11 @@ body.bonumark-public .stream-public-notice.is-error {
     line-height: 1.42;
   }
   body.bonumark-public:not(.context-home-stream-home) {
-    --hero: 264px;
-    --lift: calc(var(--hero) - 330px);
+    --name: 42px;
+    --sky: 57px;
+    --road: 165px;
     --nav-from: 0px;
     --nav-to: 50px;
-  }
-  .bonumark-public:not(.context-home-stream-home) .site-header-inner {
-    background-size: 100% 330px;
-  }
-  .bonumark-public:not(.context-home-stream-home) .site-title {
-    top: 57px;
-    font-size: 42px;
-  }
-  .bonumark-public:not(.context-home-stream-home) :is(.meta-chip-count, .meta-chip-status) {
-    top: calc(222px + var(--lift));
   }
   .bonumark-public .stream-compose {
     width: auto;
@@ -2701,7 +2734,6 @@ body.bonumark-public .stream-public-notice.is-error {
     grid-template-columns: minmax(0, 1fr);
   }
   body.bonumark-public.context-profile-page {
-    --hero: 0px;
     --nav-from: 20px;
     --nav-to: 100px;
   }
@@ -2736,7 +2768,7 @@ body.bonumark-public .stream-public-notice.is-error {
     font-size: 40px;
   }
   .context-profile-page .profile-hero-body h1 {
-    font-size: min(15.6vw, 76px);
+    font-size: min(13.5vw, 76px);
     margin-left: -3px;
   }
   .context-profile-page .profile-headline {
@@ -2774,6 +2806,21 @@ body.bonumark-public .stream-public-notice.is-error {
   }
 }
 
+/* Where the browser cannot shrink text to fit, names and counts start smaller */
+@supports not (text-fit: shrink) {
+  .bonumark-public .meta-chip-count::first-line {
+    font-size: 30px; /* room for four digits */
+  }
+  @media (max-width: 900px) {
+    body.bonumark-public {
+      --name: min(14.4vw, 76px);
+    }
+    .bonumark-public .meta-chip-count::first-line {
+      font-size: 21px;
+    }
+  }
+}
+
 /* Phones upright: the same artwork, cut to their width */
 @media (max-width: 480px) {
   .bonumark-public .site-header-inner::before {
@@ -2797,8 +2844,9 @@ body.bonumark-public .stream-public-notice.is-error {
 
 /* Tablets in portrait */
 @media (min-width: 560px) and (max-width: 900px) {
-  .bonumark-public .site-title {
-    top: 92px;
+  body.bonumark-public {
+    --sky: 92px;
+    --road: 162px;
   }
   .bonumark-public .site-nav-list {
     max-width: none;
@@ -2839,25 +2887,13 @@ body.bonumark-public .stream-public-notice.is-error {
 }
 
 /* With reduced motion, or without scroll timelines, the bar behind the links is there from the start.
-   On inner pages it ends above the name, and on computers the sky gets taller, so the name drops under it. */
+   On inner pages it ends above the name. */
 body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
   --nav-fade: 4px;
 }
 @media (min-width: 901px) {
-  body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list) {
-    --hero: 398px;
+  body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
     --nav-fade: 8px;
-  }
-}
-/* Computers, with a long row of links: the same sky, however the bar arrives */
-@media (min-width: 901px) {
-  body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(7) > a:not([href$="#create-account"])) {
-    --hero: 398px;
-  }
-}
-@media (min-width: 901px) and (max-width: 1023px) {
-  body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list > li:nth-child(6) > a:not([href$="#create-account"])) {
-    --hero: 398px;
   }
 }
 
@@ -2914,7 +2950,7 @@ body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
   .context-home-stream-home .site-title-group::before {
     animation: sunrise 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .context-home-stream-home .site-header-inner {
+  .context-home-stream-home .site-branding::after {
     animation: daybreak 2.6s ease-out both;
   }
   @keyframes sunrise {
@@ -2953,12 +2989,7 @@ body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
         translate: 0 var(--by);
       }
     }
-    /* the bar fades in as you scroll, so the name can stand beside a short row of links */
-    @media (min-width: 901px) {
-      body.bonumark-public:not(.context-home-stream-home, .context-profile-page):has(.site-nav-list) {
-        --hero: 354px;
-      }
-    }
+    /* the bar fades in as you scroll */
     .bonumark-public .stream-site-nav::before {
       --nav-fade: 26px;
       opacity: 0;
