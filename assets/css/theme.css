@@ -1017,7 +1017,7 @@ body.bonumark-public:not(.context-home-stream-home) {
   --face-light: 0 0 0 3px #5b574f;
 }
 .bonumark-public .following-card.is-deleted .following-avatar > * {
-  opacity: 0.45;
+  opacity: 0.55;
   filter: grayscale(1);
 }
 .bonumark-public .following-tombstone p {
@@ -1240,7 +1240,7 @@ body.bonumark-public.context-profile-page {
 }
 .context-profile-page .profile-handle {
   margin: 0.35rem 0 0;
-  color: #c9c2b5;
+  color: var(--paint); /* it can sit on a bright cover */
   font-weight: 600;
   font-size: 1.05rem;
 }
