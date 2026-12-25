@@ -1,5 +1,5 @@
 /*
-Microblog Stream Theme v3.0.2 for Bonumark Stream: First Light
+Microblog Stream Theme v3.0.4 for Bonumark Stream: First Light
 Code-free presentation package.
 
 A road at dawn. The center line is the timeline. Original artwork, one font,
@@ -43,8 +43,8 @@ body.bonumark-public {
   --gut: 54px; /* center line to text */
   --lane: 825px; /* center line to edge line */
   --name: 116px; /* the site name */
-  --sky: 146px; /* above the name */
-  --road: 238px; /* from the foot of the name to the end of the artwork */
+  --sky: 116px; /* above the name */
+  --road: 268px; /* from the foot of the name to the end of the artwork: enough to clear the tallest treetop */
   --scene: 500px; /* the artwork */
   --hero: calc(var(--sky) + var(--name) + var(--road)); /* the header, with a name on one line */
   --sky-top: #0a0e19;
@@ -52,8 +52,8 @@ body.bonumark-public {
   --line-x: calc(50% - var(--col) / 2 - var(--gut));
   --sun-x: calc(50% + 416px);
   --body: 1.125rem;
-  --nav-from: 60px;
-  --nav-to: 160px; /* the nav darkens before the sun gets to it */
+  --nav-from: 20px;
+  --nav-to: 120px; /* the nav darkens before the name gets to it */
   color-scheme: dark;
   margin: 0;
   background: var(--asphalt);
@@ -196,7 +196,7 @@ body.bonumark-public *::after {
   z-index: -5;
   grid-area: auto;
   inset: calc(var(--hero) - var(--scene)) 0 auto;
-  background: url("../images/desktop-clouds.webp") 50% 0 / 3200px 500px no-repeat;
+  background: url("../images/desktop-clouds.webp") 50% -10px / 3200px 500px no-repeat;
 }
 .bonumark-public .site-title-group::before {
   z-index: -4;
@@ -214,6 +214,8 @@ body.bonumark-public *::after {
     linear-gradient(transparent 326px, var(--asphalt) 0);
 }
 
+/* The name stands clear of the trees, and goes behind them as you scroll. Letters end a quarter of their size
+   above the foot of their box, so a smaller name sits lower. --road leaves room for that. */
 .bonumark-public .site-title {
   z-index: -3;
   grid-area: 1 / 1;
@@ -236,6 +238,16 @@ body.bonumark-public *::after {
     overflow-wrap: normal;
     text-fit: shrink consistent;
   }
+  /* On Home, a name shrunk to fit keeps its feet at the same height: its box ends at the letters, not below them.
+     Chrome rounds that box to a whole pixel. The row's own height and the spare pixel on top absorb the rounding. */
+  .context-home-stream-home .site-header-inner {
+    grid-template-rows: minmax(calc(var(--sky) + var(--name)), auto) minmax(var(--road), auto);
+  }
+  .context-home-stream-home .site-title {
+    align-self: end;
+    margin-block: calc(var(--sky) - 1px) calc(var(--name) / 4);
+    text-box: trim-end cap alphabetic;
+  }
   .bonumark-public .meta-chip-count {
     text-fit: shrink per-line-all; /* for 10,000 and up */
   }
@@ -256,7 +268,7 @@ body.bonumark-public *::after {
   z-index: 3;
   grid-area: 2 / 1;
   align-self: end;
-  --clear: 110px; /* from the foot of the name to the top of a long tagline */
+  --clear: 140px; /* from the foot of the name to the top of a long tagline */
   --foot: 26px;
   margin: var(--clear) 24px var(--foot) calc(50% - var(--col) / 2);
   max-width: 480px;
@@ -368,7 +380,30 @@ body.bonumark-public *::after {
   inset: 0 0 calc(var(--nav-fade, 26px) * -1);
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(#0f1116 66%, rgba(15, 17, 22, 0));
+  background: linear-gradient(var(--sky-top) 66%, transparent);
+}
+/* The bar fades in as you scroll. A fade is not motion, so it does this with reduced motion on too. The name moves
+   with the page then, and gets to the links sooner, so the bar does as well. */
+@supports (animation-timeline: scroll()) {
+  .bonumark-public .stream-site-nav::before {
+    --nav-fade: 26px;
+    background: linear-gradient(#0f1116 66%, rgba(15, 17, 22, 0));
+    opacity: 0;
+    animation: settle linear both;
+    animation-timeline: scroll(root);
+    animation-range: var(--nav-from) var(--nav-to);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bonumark-public:not(.context-profile-page) .stream-site-nav::before {
+      --nav-from: 0px;
+      --nav-to: calc(var(--sky) - 46px);
+    }
+  }
+  @keyframes settle {
+    to {
+      opacity: 1;
+    }
+  }
 }
 .bonumark-public .site-nav-list {
   list-style: none;
@@ -490,9 +525,7 @@ body.bonumark-public *::after {
 .bonumark-public .pagination-load-more::before {
   top: -5px;
   bottom: auto;
-  height: 324px;
-  -webkit-mask: linear-gradient(#000 30%, transparent);
-  mask: linear-gradient(#000 30%, transparent);
+  height: 108px;
 }
 
 /* ---------- Posts ---------- */
@@ -849,7 +882,7 @@ body.bonumark-public *::after {
 body.bonumark-public:not(.context-home-stream-home) {
   --name: 68px;
   --sky: 69px; /* under the links, so no name can run into them */
-  --road: 261px;
+  --road: 276px;
   --nav-from: 0px;
   --nav-to: 40px;
 }
@@ -2430,11 +2463,11 @@ body.bonumark-public .stream-public-notice.is-error {
 /* ---------- Phones ---------- */
 @media (max-width: 900px) {
   body.bonumark-public {
-    --nav-from: 24px;
-    --nav-to: 100px;
+    --nav-from: 10px;
+    --nav-to: 80px;
     --name: min(15.9vw, 76px);
-    --sky: calc(191px - var(--name));
-    --road: 139px;
+    --sky: calc(168px - var(--name));
+    --road: 162px;
     --scene: 330px;
     --sky-top: #090d17;
     --body: 1.0625rem;
@@ -2465,7 +2498,7 @@ body.bonumark-public .stream-public-notice.is-error {
     margin-inline: 18px 10px;
   }
   .bonumark-public .site-tagline {
-    --clear: 36px;
+    --clear: 59px;
     --foot: 14px;
     margin-inline: calc(var(--line-x) + var(--gut)) 102px;
     max-width: 250px;
@@ -2581,7 +2614,9 @@ body.bonumark-public .stream-public-notice.is-error {
     z-index: -1;
   }
   .bonumark-public .pagination-load-more::before {
-    height: 240px;
+    height: 160px;
+    -webkit-mask: linear-gradient(#000 72px, transparent 240px);
+    mask: linear-gradient(#000 72px, transparent 240px);
   }
   .bonumark-public .stream-card {
     width: auto;
@@ -2654,7 +2689,7 @@ body.bonumark-public .stream-public-notice.is-error {
   body.bonumark-public:not(.context-home-stream-home) {
     --name: 42px;
     --sky: 57px;
-    --road: 165px;
+    --road: 171px;
     --nav-from: 0px;
     --nav-to: 50px;
   }
@@ -2840,10 +2875,6 @@ body.bonumark-public .stream-public-notice.is-error {
 
 /* Tablets in portrait */
 @media (min-width: 560px) and (max-width: 900px) {
-  body.bonumark-public {
-    --sky: 92px;
-    --road: 162px;
-  }
   .bonumark-public .site-nav-list {
     max-width: none;
     justify-content: safe flex-end;
@@ -2882,7 +2913,7 @@ body.bonumark-public .stream-public-notice.is-error {
   }
 }
 
-/* With reduced motion, or without scroll timelines, the bar behind the links is there from the start.
+/* Without scroll timelines, the bar behind the links is there from the start, the color of the sky.
    On inner pages it ends above the name. */
 body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
   --nav-fade: 4px;
@@ -2972,7 +3003,7 @@ body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
       animation: drift linear both;
       animation-timeline: scroll(root);
       animation-range: 0 var(--hero);
-      --by: 118px;
+      --by: calc(var(--hero) * 0.46); /* slower than the ridge, so the name sets behind the trees */
     }
     .bonumark-public .site-branding::before {
       animation: drift linear both;
@@ -2983,19 +3014,6 @@ body.bonumark-public:not(.context-home-stream-home, .context-profile-page) {
     @keyframes drift {
       to {
         translate: 0 var(--by);
-      }
-    }
-    /* the bar fades in as you scroll */
-    .bonumark-public .stream-site-nav::before {
-      --nav-fade: 26px;
-      opacity: 0;
-      animation: settle linear both;
-      animation-timeline: scroll(root);
-      animation-range: var(--nav-from) var(--nav-to);
-    }
-    @keyframes settle {
-      to {
-        opacity: 1;
       }
     }
     /* a row of links that scrolls fades only where there are more, and drops its chevron at the end */

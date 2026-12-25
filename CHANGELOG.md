@@ -2,6 +2,52 @@
 
 Every version of Microblog Stream since 2.0.2, newest first. The entries since 3.0.0, and the one for 2.1.4, also say what was checked and what was not. "Unreleased" means the version was never published as a packaged release. The theme installs from this repository.
 
+## v3.0.4: Clear of Every Tree
+
+December 24, 2026. Unreleased. Built for review; not a published release.
+
+- At rest, no tree touches a letter of the site name that stands on the line, on any page, at any width. In v3.0.3, treetops still cut into "Jim Lunsford": by up to 7 pixels at most phone sizes, and 21 on a computer. That version passed a name when most of each letter showed, which was the wrong test. Letters that hang below the line, such as p and y, still dip behind the treetops.
+- On Home, the name stands 12 to 20 pixels higher on phones, and 30 on computers. Tablets had the room already. On inner pages, the header is taller to make room: 15 pixels on computers, and 6 on phones and tablets.
+- As you scroll, the name sinks faster than it did, so it still sets behind the trees from higher up.
+- With reduced motion on, the bar behind the links was a dark band across the top of every page. It now fades in as you scroll, as it does with motion on. Nothing moves.
+- In a browser without scroll timelines, the bar is still there from the start, the color of the night sky instead of near black.
+- On computers, the center line ends on a whole dash after Load More. The footer used to cut the next one short. The clouds sit 10 pixels higher, so none of them runs along the foot of the name.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
+
+### v3.0.4 Validation
+
+Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on saved copies of public pages:
+
+- Thirteen site names, from two characters to 47, one of them a single word of 39 letters, at 20 widths from 320 to 1920 pixels on Home and 13 on a post, in Chromium 159, Firefox 155, and WebKit 26.6: 429 drawings in each. Each was drawn with the trees, without them, and without the name, to measure the gap between every letter and the treetop under it. No tree touches a letter that stands on the line in any of them. The same check finds one touching in 261 of the 429 on v3.0.3, in Chromium.
+- The names, taglines, counts, and menus from v3.0.3's check, on Home, a post, and a Profile, at 17 widths from 320 to 1920 pixels and a pixel density of 3, in all three browsers: 1,241 pages in each. Nothing is cut off, overlaps, or scrolls sideways.
+- The links, every 10 pixels for the first 200 of a scroll, on Home and on a post, with motion on and with it reduced, in Chromium and WebKit. Against what passes behind them, their contrast is never under 8.7 to 1.
+- Firefox 162, the current release, on Home at 1920 and 411 pixels wide. The sunrise plays, and the scene, the bar, and the reflectors follow the scroll. With reduced motion on, only the bar changes.
+- Core's public page tour at 1440 and 390 pixels wide, all 100 screens, compared with v3.0.3 below the header. The content of inner pages sits lower by the height their header gained. The one other difference is the end of the center line on computers.
+- The package installs and activates through Settings, Themes, Install Theme, both over v3.0.3 and on a site without the theme. Theme Health says Safe to activate.
+
+Not verified: this version on a real phone or a real Safari, and live federation. Cores v0.8.1 and v0.7.2 were not run again.
+
+## v3.0.3: The Name Clears the Trees
+
+December 24, 2026. Unreleased. Built for review; not a published release.
+
+- On a phone's Home, the site name stands on the ridge again, and only the treetops cross its feet, as on a computer. In v3.0.2 the trees covered the bottom of the letters. It was found on an iPhone, where the foot of the L in "Jim Lunsford" was gone.
+- Letters end a quarter of their size above the foot of their box, and the name was placed by its box, so smaller letters sat lower. Safari and Firefox start the name about 10% smaller on phones, which made it worst there. On the narrowest phones it happened in every browser. The name is now placed by its feet, at one height for every size.
+- On Home at any width, a long word that Chrome shrinks to fit no longer sinks into the trees as it gets smaller, and the scene stays put instead of sliding up behind it.
+- Nothing else moves. In Chrome, the header is 1 or 2 pixels shorter under a name that takes a second line.
+- No layout, setting, slug, or capability changed, and the minimum core version stays v0.7.2. CSS and metadata only; the theme still contains no code.
+
+### v3.0.3 Validation
+
+Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on saved copies of public pages:
+
+- Thirteen site names on Home, from two characters to 47, one of them a single word of 39 letters, drawn with and without the trees at 16 widths from 320 to 1440 pixels, in Chromium 159, Firefox 155, and WebKit 26.6. At the 12 phone widths, at least 95% of the letters in a name's last line show in every case in Firefox and WebKit, and in 154 of 156 in Chromium, where the least is 93%. In v3.0.2, more than 5% was covered in 138 cases of 156 in Firefox, 139 in WebKit, and 124 in Chromium.
+- The names, taglines, and counts from v3.0.2's check on Home, at 17 widths from 320 to 1920 pixels and a pixel density of 3, in all three browsers, and the inner pages and Profiles from that check in Chromium. Nothing is cut off, overlaps, or scrolls sideways.
+- Core's public page tour at 1440 and 390 pixels wide: 88 of 100 screens are the same as on v3.0.2. The other 12 are Home on a phone, where only the name moved.
+- The package installs and activates through Settings, Themes, Install Theme, both over v3.0.2 and on a site without the theme. Theme Health says Safe to activate.
+
+Not verified: this version on a real phone, an iPhone included, and live federation. Cores v0.8.1 and v0.7.2 were not run again.
+
 ## v3.0.2: Room for Four Digits
 
 December 24, 2026. Unreleased. Built for review; not a published release.
