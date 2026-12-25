@@ -6,9 +6,9 @@ Live website: [JimLunsford.net](https://jimlunsford.net/).
 
 ## Screenshots
 
-The screenshots show version 3.0.3 on a test site with invented sample content.
+The screenshots show version 3.0.4 on a test site with invented sample content.
 
-![Home at desktop width: the site name, Juniper Vale, standing behind a line of pines in front of a sunrise; a winding road below it, with a green highway sign that says 128 posts; and the road's yellow center line running down the page past two posts, a pinned one marked with an orange diamond, and the newest one, marked with the owner's round profile photo, with a drawing of a night sky and a crescent moon](docs/images/home-desktop.webp)
+![Home at desktop width: the site name, Juniper Vale, standing over a line of pines in front of a sunrise; a winding road below it, with a green highway sign that says 128 posts; and the road's yellow center line running down the page past two posts, a pinned one marked with an orange diamond, and the newest one, marked with the owner's round profile photo, with a drawing of a night sky and a crescent moon](docs/images/home-desktop.webp)
 
 <table>
 <thead><tr><th>A Profile</th><th>The composer, which only the owner sees</th></tr></thead>
@@ -23,7 +23,7 @@ The screenshots show version 3.0.3 on a test site with invented sample content.
 
 This describes `main`. The [changelog](CHANGELOG.md) says what each version changed, and the [theme maintenance guide](docs/THEME-MAINTENANCE.md) says how each part works.
 
-**The scene.** Home opens on a sunrise over pine ridges, with the site name standing behind the trees. The sun comes up once. After that, the scene moves only as you scroll. A long name takes another line, and the sky gets taller to hold it. On a Profile, the owner's cover photo is the scene. Details: [The Scene](docs/THEME-MAINTENANCE.md#the-scene) and [Motion](docs/THEME-MAINTENANCE.md#motion).
+**The scene.** Home opens on a sunrise over pine ridges, with the site name standing over the trees. The sun comes up once. After that, the scene moves only as you scroll, and the name sets behind the trees. A long name takes another line, and the sky gets taller to hold it. On a Profile, the owner's cover photo is the scene. Details: [The Scene](docs/THEME-MAINTENANCE.md#the-scene) and [Motion](docs/THEME-MAINTENANCE.md#motion).
 
 **The timeline.** Posts sit along the road's center line. The newest one carries the profile photo, and a pinned one gets an orange diamond. The rest get amber reflectors that light up as they come up the road. On wide screens the dates move to the other lane. Details: [The Timeline](docs/THEME-MAINTENANCE.md#the-timeline).
 
@@ -50,7 +50,7 @@ Jim Lunsford directs the project. He decides how the theme should look and what 
 - **Jim**, October 12, 2026: 1 commit, which added the license.
 - **Merges:** 3 merge commits, each a merged pull request, from November 30 to December 21, 2026.
 
-First Light was designed in the chat and finished in Claude Code. Then Jim opened it on his phone and found a site name running off the screen. Version 3.0.1 fixed that, and 3.0.2 made room on the sign for bigger post counts. Then he tried it on an iPhone, where the trees hid the bottom of his name, and 3.0.3 stood it back up.
+First Light was designed in the chat and finished in Claude Code. Then Jim opened it on his phone and found a site name running off the screen. Version 3.0.1 fixed that, and 3.0.2 made room on the sign for bigger post counts. Then he tried it on an iPhone, where the trees hid the bottom of his name. Version 3.0.3 raised it, but he could still see treetops cutting into the letters, so 3.0.4 stands it clear of every tree, on every screen.
 
 Version 2.1.4 and the ones before it were made outside this repository, and its history doesn't say which tools wrote them. The name goes back further: the first Microblog Stream was a [WordPress theme for JimLunsford.net](https://jimlunsford.com/why-i-built-bonumark-stream/), before there was a Bonumark Stream.
 

@@ -10,8 +10,8 @@ The design is called First Light. The page is a road at dawn, and the road's cen
 
 ### The Scene
 
-- Pages open on a sunrise over pine ridges, with the site name standing behind the trees. Home has the full scene, and inner pages have a shorter one.
-- The name stands on the ridge, and only the treetops cross its feet. Smaller letters would sit lower, behind the trees, so `--lift` on `.site-title` holds their feet at one height on a phone's Home. On Home at any width, a name Chrome has shrunk ends its box at the letters, which holds it there too.
+- Pages open on a sunrise over pine ridges, with the site name standing over the trees. Home has the full scene, and inner pages have a shorter one.
+- At rest, no tree touches a letter that stands on the line, on any page, at any width. Letters that hang below it, such as p and y, dip behind the treetops. `--sky` is the room above the name, and `--road` is the distance from its foot to the end of the artwork, which has to be enough to clear the tallest treetop. Letters end a quarter of their size above the foot of their box, so a smaller name needs more. On Home, a name Chrome has shrunk ends its box at the letters, which holds them at the same height.
 - A long name takes another line, and the sky gets taller to hold it. A single word wider than the line shrinks to fit. Safari and Firefox cannot shrink text to fit yet, so in them the name on Home starts a little smaller on phones, and a word that is still too wide breaks onto the next line.
 - On inner pages on computers, the site name always stands below the links, so no name can run into them.
 - A long tagline runs on down the road.
@@ -53,8 +53,10 @@ One font, Overpass, inspired by the lettering on American highway signs. The the
 ### Motion
 
 - The sun comes up once when Home opens. After that, the scene moves only as you scroll, and each reflector lights up as it comes up the road.
-- The scroll effects need a browser with scroll timelines. Without them, the scene stays put, and the bar behind the links is there from the start.
-- With reduced motion on, nothing moves.
+- The name moves at about half the page's speed, so it sets behind the trees as you scroll.
+- The bar behind the links fades in as you scroll, before the name gets to it.
+- With reduced motion on, nothing moves. The bar still fades in, because a fade is not motion.
+- The scroll effects need a browser with scroll timelines: Chrome 115, Safari 26, or Firefox 159, or newer. In an older one, the scene stays put, and the bar is there from the start, the color of the night sky.
 
 ### Phones and Tablets
 
@@ -63,7 +65,7 @@ One font, Overpass, inspired by the lettering on American highway signs. The the
 
 ### Reading and Access
 
-- Text contrast is at least 4.5 to 1, or 3 to 1 for large text. The exception is a very long site name on a computer, where it crosses the sun: about 98% of its lettering is 3 to 1 or better.
+- Text contrast is at least 4.5 to 1, or 3 to 1 for large text. The exception is a long site name on a computer, where it reaches the sun: more than 99.9% of its lettering is 3 to 1 or better.
 - Every control shows keyboard focus, in amber on the road and in ink on the journal page.
 
 ## Settings
@@ -157,10 +159,11 @@ The version is in `theme.json`, the first lines of `assets/css/theme.css` and `T
 Checks run on throwaway Bonumark Stream sites with sample content, and on saved copies of public pages. They never run on a real site.
 
 - The package goes in through Install Theme, on a new site and over the version before it. Theme Health must say Safe to activate, with no errors.
-- Core's own page tour visits the public pages, and the owner's tools on them, at computer and phone widths. Each screen is compared with the version before it, and every difference has to be one the version meant to make.
-- The site name is drawn with and without the trees, long and short, at phone, tablet, and computer widths, to measure how much of its letters they cover.
-- Text is read for contrast, every control is reached by keyboard, and the pages are run again with reduced motion on.
-- Chromium runs everything. Firefox and WebKit, the engine Safari is built on, run the main pages.
+- Core's own page tour visits the public pages, and the owner's tools on them, at computer and phone widths. Each screen is compared with the version before it, and every difference has to be one the version meant to make. The tour takes its pictures with animations switched off, so the bar behind the links is missing from a screen that is scrolled down.
+- The site name is drawn with and without the trees, long and short, on Home and on an inner page, at phone, tablet, and computer widths, to measure the gap between each letter and the treetop under it. A tree that touches a letter standing on the line is a failure, however little it covers.
+- Text is read for contrast, every control is reached by keyboard, and the pages are run and looked at again with reduced motion on.
+- The links are read against what passes behind them, at every step of a scroll.
+- Chromium runs everything. Firefox and WebKit, the engine Safari is built on, run the main pages. Use the current Firefox from Mozilla as well as a test tool's own copy, which can be months behind.
 
 Not every check is repeated for every version. The changelog entry says which ones ran.
 
