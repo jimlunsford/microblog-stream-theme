@@ -6,18 +6,18 @@ Live website: [JimLunsford.net](https://jimlunsford.net/).
 
 ## Screenshots
 
-The screenshots show version 3.0.4 on a test site with invented sample content.
+These show the live [JimLunsford.net](https://jimlunsford.net/) on December 25, 2026, except for Following. That page is private to a site's owner, so its screenshot shows version 3.0.4 on a test site with invented sample content.
 
-![Home at desktop width: the site name, Juniper Vale, standing over a line of pines in front of a sunrise; a winding road below it, with a green highway sign that says 128 posts; and the road's yellow center line running down the page past two posts, a pinned one marked with an orange diamond, and the newest one, marked with the owner's round profile photo, with a drawing of a night sky and a crescent moon](docs/images/home-desktop.webp)
+![Home at desktop width: the site name, Jim Lunsford, standing over a line of pines in front of a sunrise; a winding road below it, with a green highway sign that says 694 posts; and the road's yellow center line running down the page past two posts, the newest one marked with Jim's round profile photo, and the one under it, marked with an amber reflector, with a link preview card](docs/images/home-desktop.webp)
 
 <table>
 <thead><tr><th>A Profile</th><th>The composer, which only the owner sees</th></tr></thead>
-<tbody><tr><td valign="top"><img src="docs/images/profile-desktop.webp" alt="A Profile at desktop width: the owner's cover photo, a green valley with a river and a low sun, across the top of the page and fading into the dark; over it, the round profile photo, the name, Juniper Vale, the username, a headline, a place, and a one-line bio; under it, About, Now, and Interests; and two Featured items drawn as green highway signs, The Garden Plan and River Trail Map" width="384"></td><td valign="top"><img src="docs/images/composer-desktop.webp" alt="Home at desktop width, signed in as the owner: under the sunrise and the site name, the composer, a cream journal page with ruled lines that holds a note about planting the spring beds, buttons for photos, scheduling, a place, and more options, and an orange Post button; and below it, the pinned post and the start of the newest one" width="384"></td></tr></tbody>
+<tbody><tr><td valign="top"><img src="docs/images/profile-desktop.webp" alt="The top of a Profile at desktop width: the owner's cover photo, a road running toward a low sun between dark hills, across the top of the page and fading into the dark; over it, the round profile photo, the name, Jim Lunsford, the username, a headline, a place, and a short bio" width="384"></td><td valign="top"><img src="docs/images/composer-desktop.webp" alt="Home at desktop width, signed in as the owner: under the sunrise, the site name, and the tagline, the composer, a cream journal page with ruled lines that asks What is happening?, with buttons for photos, scheduling, a place, and more options, and an orange Post button" width="384"></td></tr></tbody>
 </table>
 
-| Home on a phone | Following on a phone | The end of the page on a phone |
+| Home on a phone | Following on a phone (test site) | The end of the page on a phone |
 |---|---|---|
-| <img src="docs/images/home-phone.webp" alt="Home on a phone 390 pixels wide: the links, the site name in front of the sunrise, the post count sign, the tagline, the pinned post with its orange diamond, and the newest post with the owner's photo and its picture" width="240"> | <img src="docs/images/following-phone.webp" alt="Following on a phone 390 pixels wide: a post from Wren Abbott, with the author's photo on the center line, the handle, the date, and a drawing of a crate of apples, over Conversation, Remote post, Reply, Like, and Boost; and the start of a post from Marlow Finch" width="240"> | <img src="docs/images/end-phone.webp" alt="The end of Home on a phone 390 pixels wide: a post marked with an amber reflector, the Load More button, a Back to top link, and then a night sky over dark pines, with one small house, its window lit" width="240"> |
+| <img src="docs/images/home-phone.webp" alt="Home on a phone 390 pixels wide: the links, the site name over the trees in front of the sunrise, the post count sign, the tagline, and the newest post, with the owner's photo on the center line" width="240"> | <img src="docs/images/following-phone.webp" alt="Following on a phone 390 pixels wide: a post from Wren Abbott, with the author's photo on the center line, the handle, the date, and a drawing of a crate of apples, over Conversation, Remote post, Reply, Like, and Boost; and the start of a post from Marlow Finch" width="240"> | <img src="docs/images/end-phone.webp" alt="The end of Home on a phone 390 pixels wide: the last lines of a post, the Load More button, a Back to top link, and then a night sky over dark pines, with one small house, its window lit, above the site's copyright line" width="240"> |
 
 ## What It Does
 
@@ -37,20 +37,20 @@ This describes `main`. The [changelog](CHANGELOG.md) says what each version chan
 
 **Phones.** Phones and tablets get their own artwork, cut to their width, so a small screen doesn't load a big picture. A row of links too long for the screen scrolls, and an arrow points the way. Details: [Phones and Tablets](docs/THEME-MAINTENANCE.md#phones-and-tablets).
 
-**Reading and access.** Text contrast is at least 4.5 to 1, or 3 to 1 for large text, except where a very long site name crosses the sun. Every control shows keyboard focus. With reduced motion on, nothing moves. Details: [Reading and Access](docs/THEME-MAINTENANCE.md#reading-and-access) and the [3.0.0 checks](CHANGELOG.md#v300-validation).
+**Reading and access.** Text contrast is at least 4.5 to 1, or 3 to 1 for large text, except where a long site name on a computer reaches the sun. Every control shows keyboard focus. With reduced motion on, nothing moves. Details: [Reading and Access](docs/THEME-MAINTENANCE.md#reading-and-access) and the [3.0.0 checks](CHANGELOG.md#v300-validation).
 
 **No code.** Bonumark Stream renders every page and owns its markup, and the theme only arranges and styles it. Its layout files place the parts of Home, a post, and a Profile, and Bonumark Stream checks each one before it uses it. There are two settings: one shows the post count, and one shows the date a Page was updated. Details: [Settings](docs/THEME-MAINTENANCE.md#settings), the [theme data boundary](THEME-DATA.md), and Bonumark Stream's [Theming](https://github.com/jimlunsford/bonumarkstream/blob/main/docs/THEMING.md) guide.
 
 ## How It Was Built
 
-Jim Lunsford directs the project. He decides how the theme should look and what each change must do, tries the builds on his own sites, and approves every merge. AI tools write the code and the documents, and Claude drew the artwork, with code. By the Git history at commit `e72cb0b` (December 24, 2026), 53 commits:
+Jim Lunsford directs the project. He decides how the theme should look and what each change must do, tries the builds on his own sites, and approves every merge. AI tools write the code and the documents, and Claude drew the artwork, with code. By the Git history at commit `50483e3` (December 25, 2026), 58 commits:
 
-- **Claude (Anthropic)**, through Claude Code and in a Claude chat, November 26 to December 24, 2026: 48 commits, from version 2.1.5 to 3.0.2.
+- **Claude (Anthropic)**, through Claude Code and in a Claude chat, November 26 to December 24, 2026: 51 commits, from version 2.1.5 to 3.0.4.
 - **Codex (OpenAI)**, September 13, 2026: 1 commit, which put version 2.1.4 in this repository.
 - **Jim**, October 12, 2026: 1 commit, which added the license.
-- **Merges:** 3 merge commits, each a merged pull request, from November 30 to December 21, 2026.
+- **Merges:** 5 merge commits, each a merged pull request, from November 30 to December 25, 2026.
 
-First Light was designed in the chat and finished in Claude Code. Then Jim opened it on his phone and found a site name running off the screen. Version 3.0.1 fixed that, and 3.0.2 made room on the sign for bigger post counts. Then he tried it on an iPhone, where the trees hid the bottom of his name. Version 3.0.3 raised it, but he could still see treetops cutting into the letters, so 3.0.4 stands it clear of every tree, on every screen.
+First Light was designed in the chat and finished in Claude Code. Then Jim opened it on his phone and found a site name running off the screen. Version 3.0.1 fixed that, and 3.0.2 made room on the sign for bigger post counts. Then he tried it on an iPhone, where the trees hid the bottom of his name. Version 3.0.3 raised it, but he could still see treetops cutting into the letters, so 3.0.4 stands it clear of every tree, on every screen. He tried that one on an iPhone, a Pixel, and three browsers on a laptop before he approved the merge.
 
 Version 2.1.4 and the ones before it were made outside this repository, and its history doesn't say which tools wrote them. The name goes back further: the first Microblog Stream was a [WordPress theme for JimLunsford.net](https://jimlunsford.com/why-i-built-bonumark-stream/), before there was a Bonumark Stream.
 
