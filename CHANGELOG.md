@@ -25,7 +25,9 @@ Run on disposable sites with core v0.8.11, on PHP 8.3 and MariaDB 10.11, and on 
 - Core's public page tour at 1440 and 390 pixels wide, all 100 screens, compared with v3.0.3 below the header. The content of inner pages sits lower by the height their header gained. The one other difference is the end of the center line on computers.
 - The package installs and activates through Settings, Themes, Install Theme, both over v3.0.3 and on a site without the theme. Theme Health says Safe to activate.
 
-Not verified: this version on a real phone or a real Safari, and live federation. Cores v0.8.1 and v0.7.2 were not run again.
+After these checks, Jim tried it on an iPhone, a Pixel, and Firefox, Chrome, and Edge on a laptop. All of them passed.
+
+Not verified: live federation. Cores v0.8.1 and v0.7.2 were not run again.
 
 ## v3.0.3: The Name Clears the Trees
 
